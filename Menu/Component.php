@@ -1,0 +1,34 @@
+<?php
+/**
+ * Menu component.
+ *
+ * @package WebManDesign/Theme_Core/Menu
+ *
+ * @since 1.0.0
+ */
+
+namespace WebManDesign\Theme\Menu;
+
+use WebManDesign\Theme\Component_Interface;
+
+// Exit if accessed directly.
+defined( 'ABSPATH' ) || exit;
+
+class Component implements Component_Interface {
+
+	/**
+	 * Initialization.
+	 *
+	 * @since 1.0.0
+	 *
+	 * @return void
+	 */
+	public static function init() {
+
+		// Processing
+
+			Block::init();
+
+	} // /init
+
+}
