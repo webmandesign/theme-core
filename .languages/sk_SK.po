@@ -1,0 +1,330 @@
+# Copyright (C) 2026 WebMan Design, Oliver Juhas
+# This file is distributed under the GPL-3.0-or-later.
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Theme Core\n"
+"Report-Msgid-Bugs-To: https://support.webmandesign.eu\n"
+"POT-Creation-Date: 2026-11-28 16:54+0100\n"
+"PO-Revision-Date: 2026-11-29 13:22+0100\n"
+"Last-Translator: Oliver Juhas, WebMan Design\n"
+"Language-Team: WebMan Design\n"
+"Language: sk_SK\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
+"X-Generator: Poedit 3.8\n"
+"X-Poedit-Flags-xgettext: --add-comments=translators:\n"
+"X-Poedit-SourceCharset: UTF-8\n"
+"X-Poedit-KeywordsList: "
+"__;_e;_n:1,2;_x:1,2c;_ex:1,2c;_nx:4c,1,2;esc_attr__;esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c;_n_noop:1,2;_nx_noop:3c,1,2;__ngettext_noop:1,2\n"
+
+#: ./A11y/Block.php:115
+msgctxt ""
+"Aria label for Cover block background image with empty alternative text."
+msgid "Background image"
+msgstr "Obrázok pozadia"
+
+#. translators: %s: Name of current post
+#: ./A11y/Block.php:156
+#, php-format
+msgid "Continue reading \"%s\""
+msgstr "Pokračovať v čítaní \"%s\""
+
+#: ./A11y/Link.php:101
+msgid "Skip to main content"
+msgstr "Preskočiť na hlavný obsah"
+
+#: ./Block/Binding/Site_Title.php:75
+msgctxt "Block binding source label."
+msgid "Site Title"
+msgstr "Názov stránky"
+
+#: ./Block/Pattern/Category.php:116
+msgctxt "Block pattern category label."
+msgid "Events"
+msgstr "Udalosti"
+
+#: ./Block/Pattern/Category.php:117
+msgctxt "Block pattern category description."
+msgid "Events and schedule related patterns."
+msgstr "Vzory súvisiace s udalosťami a rozvrhom."
+
+#: ./Block/Pattern/Category.php:122
+msgctxt "Block pattern category label."
+msgid "Questions & Answers"
+msgstr "Otázky a odpovede"
+
+#: ./Block/Pattern/Category.php:123
+msgctxt "Block pattern category description."
+msgid "Sections displaying questions and answers lists, or dictionaries."
+msgstr "Sekcie zobrazujúce zoznamy otázok a odpovedí alebo slovníky."
+
+#: ./Block/Pattern/Category.php:128
+msgctxt "Block pattern category label."
+msgid "Intro"
+msgstr "Intro"
+
+#: ./Block/Pattern/Category.php:129
+msgctxt "Block pattern category description."
+msgid "Page title sections."
+msgstr "Sekcie nadpisu stránky."
+
+#: ./Block/Pattern/Category.php:134
+msgctxt "Block pattern category label."
+msgid "Numbers"
+msgstr "Čísla"
+
+#: ./Block/Pattern/Category.php:135
+msgctxt "Block pattern category description."
+msgid "Patterns displaying various numbers."
+msgstr "Vzory zobrazujúce rôzne čísla."
+
+#: ./Block/Pattern/Category.php:140
+msgctxt "Block pattern category label."
+msgid "Pages"
+msgstr "Stránky"
+
+#: ./Block/Pattern/Category.php:141
+msgctxt "Block pattern category description."
+msgid "Full page layouts."
+msgstr "Celostránkové rozloženia."
+
+#: ./Block/Pattern/Category.php:146
+msgctxt "Block pattern category label."
+msgid "Pricing"
+msgstr "Ceny"
+
+#: ./Block/Pattern/Category.php:147
+msgctxt "Block pattern category description."
+msgid "Sections of product or service pricing."
+msgstr "Sekcie cien produktov alebo služieb."
+
+#: ./Block/Pattern/Category.php:152
+msgctxt "Block pattern category label."
+msgid "Templates"
+msgstr "Šablóny"
+
+#: ./Block/Pattern/Category.php:153
+msgctxt "Block pattern category description."
+msgid "Starter template patterns."
+msgstr "Vzory štartovacích šablón."
+
+#: ./Block/Pattern/Category.php:159
+msgctxt "Block pattern category label."
+msgid "Site builder"
+msgstr "Budovanie webstránky"
+
+#: ./Block/Pattern/Category.php:160
+msgctxt "Block pattern category description."
+msgid "Patterns building a site structure."
+msgstr "Vzory budujúce štruktúru webstránky."
+
+#: ./Block/Pattern/Category.php:166
+msgctxt "Block pattern category label."
+msgid "The theme"
+msgstr "Téma"
+
+#: ./Block/Pattern/Category.php:167
+msgctxt "Block pattern category description."
+msgid "Patterns added by the theme."
+msgstr "Vzory pridané témou."
+
+#: ./Block/Template_Part/Areas.php:78
+msgctxt "Template Part area label"
+msgid "Comments"
+msgstr "Komentáre"
+
+#: ./Block/Template_Part/Areas.php:79
+msgctxt "Template Part area description"
+msgid ""
+"The Comments template defines an area that displays comments list, "
+"navigation and comments form."
+msgstr ""
+"Šablóna komentárov definuje oblasť, ktorá zobrazuje zoznam komentárov, "
+"navigáciu a formulár pridania komentárov."
+
+#: ./Block/Template_Part/Areas.php:84
+msgctxt "Template Part area label"
+msgid "Content"
+msgstr "Obsah"
+
+#: ./Block/Template_Part/Areas.php:85
+msgctxt "Template Part area description"
+msgid "The Content template defines an area that displays a page content."
+msgstr "Šablóna obsahu definuje oblasť zobrazujúcu obsah stránky."
+
+#: ./Block/Template_Part/Areas.php:90
+msgctxt "Template Part area label"
+msgid "Navigational Menu"
+msgstr "Navigačné menu"
+
+#: ./Block/Template_Part/Areas.php:91
+msgctxt "Template Part area description"
+msgid ""
+"The Navigational Menu template defines an area that displays a navigational "
+"menu, or list of links."
+msgstr ""
+"Šablóna navigačného menu definuje oblasť zobrazujúcu navigačné menu alebo "
+"zoznam odkazov."
+
+#: ./Block/Template_Part/Areas.php:96
+msgctxt "Template Part area label"
+msgid "Entry Meta"
+msgstr "Meta informácie príspevku"
+
+#: ./Block/Template_Part/Areas.php:97
+msgctxt "Template Part area description"
+msgid ""
+"The Entry Meta template defines an area that displays post meta data, such "
+"as post author, publish date, taxonomy terms, or comments count."
+msgstr ""
+"Šablóna meta informácií príspevku definuje oblasť, ktorá zobrazuje meta "
+"dáta príspevku, ako je autor príspevku, dátum publikovania, termíny "
+"taxonómie alebo počet komentárov."
+
+#: ./Block/Template_Part/Areas.php:102
+msgctxt "Template Part area label"
+msgid "Query Loop"
+msgstr "Slučka dotazov"
+
+#: ./Block/Template_Part/Areas.php:103
+msgctxt "Template Part area description"
+msgid "The Query Loop template defines an area that displays list of posts."
+msgstr "Šablóna slučky dotazu definuje oblasť zobrazujúcu zoznam príspevkov."
+
+#: ./Block/Template_Part/Areas.php:108
+msgctxt "Template Part area label"
+msgid "Sidebar"
+msgstr "Bočný panel"
+
+#: ./Block/Template_Part/Areas.php:109
+msgctxt "Template Part area description"
+msgid ""
+"The Sidebar template defines an area that displays a sidebar content, "
+"sidebar widgets."
+msgstr ""
+"Šablóna bočného panela definuje oblasť zobrazujúcu obsah bočného panela, "
+"widgety bočného panela."
+
+#: ./Block/Template_Part/Areas.php:115
+msgctxt "Template Part area label"
+msgid "Template Content"
+msgstr "Obsah šablóny"
+
+#: ./Block/Template_Part/Areas.php:116
+msgctxt "Template Part area description"
+msgid ""
+"The Template Content template part defines an area that displays a template "
+"content."
+msgstr "Obsah šablóny definuje oblasť zobrazujúcu obsah šablóny."
+
+#. translators: Paginated content title suffix. %d: page number.
+#: ./Content/Block.php:128
+#, php-format
+msgid "(page %d)"
+msgstr "(strana %d)"
+
+#: ./Editor/Block/Abstract_Gradients.php:246
+#, php-format
+msgctxt "%s: Placeholder for color name."
+msgid "%s: Color cut, horizontally"
+msgstr "%s: Zostrihnutá farba, horizontálne"
+
+#: ./Editor/Block/Abstract_Gradients.php:255
+#, php-format
+msgctxt "%s: Placeholder for color name."
+msgid "%s: Cut to color, horizontally"
+msgstr "%s: Strih do farby, horizontálne"
+
+#: ./Editor/Block/Abstract_Gradients.php:265
+#, php-format
+msgctxt "%s: Placeholder for color name."
+msgid "%s: Color cut, vertically"
+msgstr "%s: Zostrihnutá farba, vertikálne"
+
+#: ./Editor/Block/Abstract_Gradients.php:274
+#, php-format
+msgctxt "%s: Placeholder for color name."
+msgid "%s: Cut to color, vertically"
+msgstr "%s: Strih do farby, vertikálne"
+
+#: ./Editor/Block/Abstract_Gradients.php:284
+#, php-format
+msgctxt "%s: Placeholder for color name."
+msgid "%s: Color fade, vertically"
+msgstr "%s: Vyblednutie farby, vertikálne"
+
+#: ./Editor/Block/Abstract_Gradients.php:293
+#, php-format
+msgctxt "%s: Placeholder for color name."
+msgid "%s: Fade to color, vertically"
+msgstr "%s: Prechod do farby, vertikálne"
+
+#: ./Editor/Block/Site.php:60
+msgid "Navigation"
+msgstr "Navigácia"
+
+#: ./Editor/Block/Site.php:65
+msgctxt "Template Parts"
+msgid "Parts"
+msgstr "Časti"
+
+#: ./Editor/Block/Site.php:70
+msgid "Templates"
+msgstr "Šablóny"
+
+#: ./Editor/Block/Site.php:75
+msgid "Patterns"
+msgstr "Vzory"
+
+#: ./Editor/Classic.php:85
+msgctxt "Editor format styles section title."
+msgid "Theme"
+msgstr "Téma"
+
+#: ./Editor/Classic.php:89
+msgid "(L) Large font size"
+msgstr "(L) Veľké písmo"
+
+#: ./Editor/Classic.php:95
+msgid "(XL) Extra large font size"
+msgstr "(XL) Extra veľké písmo"
+
+#: ./Editor/Classic.php:101
+msgid "UPPERCASE"
+msgstr "VEĽKÉ PÍSMO"
+
+#: ./Editor/Classic.php:109
+msgid "Paragraph with [D]ropcap"
+msgstr "Odsek s [i]niciálou"
+
+#: ./Entry/Component.php:54
+msgctxt "Added to posts and pages that are missing titles."
+msgid "Untitled"
+msgstr "Bez názvu"
+
+#: ./Loop/Pagination.php:240
+msgctxt "Pagination page number screen reader label."
+msgid "Page:"
+msgstr "Strana:"
+
+#. translators: 1: current page number, 2: total page count.
+#: ./Loop/Pagination.php:254 ./Loop/Pagination.php:263
+#, php-format
+msgid "Page %1$d of %2$d"
+msgstr "Strana %1$d z %2$d"
+
+#: ./Loop/Search.php:63
+msgctxt "Template name"
+msgid "Search Post Type"
+msgstr "Vyhľadávanie typu obsahu"
+
+#: ./Loop/Search.php:64
+msgid "Displays search results for a specific post type search."
+msgstr "Zobrazí výsledky pre vyhľadávanie konkrétneho typu príspevku."
+
+#: ./Welcome/Page.php:62 ./Welcome/Page.php:63
+msgid "Welcome"
+msgstr "Vitajte"

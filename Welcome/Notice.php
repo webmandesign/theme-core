@@ -17,7 +17,7 @@ defined( 'ABSPATH' ) || exit;
 class Notice implements Component_Interface {
 
 	/**
-	 * Initialization.
+	 * Initializes the component.
 	 *
 	 * @since 1.0.0
 	 *

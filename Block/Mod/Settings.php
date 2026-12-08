@@ -21,7 +21,7 @@ defined( 'ABSPATH' ) || exit;
 class Settings implements Component_Interface {
 
 	/**
-	 * Initialization.
+	 * Initializes the component.
 	 *
 	 * @since 1.0.0
 	 *
@@ -115,6 +115,7 @@ class Settings implements Component_Interface {
 						break;
 
 					case 'core/cover':
+						$settings['supports']['spacing']['margin'] = true;
 						// This is PHP only, no JS.
 						$settings['supports']['color']['__experimentalDuotone'] =
 						$settings['selectors']['filter']['duotone']             =
@@ -143,12 +144,6 @@ class Settings implements Component_Interface {
 					case 'core/loginout':
 						// This is PHP only, no JS.
 						$settings['supports']['color']['text'] = true;
-						break;
-
-					case 'core/media-text':
-						$settings['supports']['filter']['duotone']  = true;
-						$settings['selectors']['filter']['duotone'] =
-							'.wp-block-media-text > .wp-block-media-text__media';
 						break;
 
 					case 'core/post-featured-image':

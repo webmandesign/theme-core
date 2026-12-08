@@ -17,7 +17,7 @@ defined( 'ABSPATH' ) || exit;
 abstract class Abstract_Component implements Component_Interface {
 
 	/**
-	 * Initialization.
+	 * Initializes the component.
 	 *
 	 * Recommended load setup:
 	 * - `Starter::init();` if the theme supports starter content,

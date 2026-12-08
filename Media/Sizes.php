@@ -20,7 +20,7 @@ defined( 'ABSPATH' ) || exit;
 class Sizes implements Component_Interface {
 
 	/**
-	 * Initialization.
+	 * Initializes the component.
 	 *
 	 * @since 1.0.0
 	 *

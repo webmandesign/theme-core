@@ -25,7 +25,7 @@ defined( 'ABSPATH' ) || exit;
 class Site_Title implements Component_Interface {
 
 	/**
-	 * Initialization.
+	 * Initializes the component.
 	 *
 	 * @since 1.0.0
 	 *

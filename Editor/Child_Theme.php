@@ -17,7 +17,7 @@ defined( 'ABSPATH' ) || exit;
 class Child_Theme implements Component_Interface {
 
 	/**
-	 * Initialization.
+	 * Initializes the component.
 	 *
 	 * @since 1.0.0
 	 *

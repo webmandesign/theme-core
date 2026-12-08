@@ -30,7 +30,7 @@ class Style implements Component_Interface {
 	private static $versioning_allowed = null;
 
 	/**
-	 * Initialization.
+	 * Initializes the component.
 	 *
 	 * @since 1.0.0
 	 *

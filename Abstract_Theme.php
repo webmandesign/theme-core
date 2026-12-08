@@ -13,7 +13,7 @@
  * @license   https://www.gnu.org/licenses/gpl-3.0-standalone.html GPL-3.0-or-later
  * @link      https://github.com/webmandesign/theme-core
  *
- * @version 0.0.1
+ * @version 0.0.2
  */
 
 namespace WebManDesign\Theme;
@@ -24,7 +24,7 @@ defined( 'ABSPATH' ) || exit;
 abstract class Abstract_Theme implements Component_Interface {
 
 	/**
-	 * Initialization.
+	 * Initializes the component.
 	 *
 	 * @since 1.0.0
 	 *
@@ -42,20 +42,39 @@ abstract class Abstract_Theme implements Component_Interface {
 				 * setup before the theme core is loaded.
 				 */
 				add_action( 'after_setup_theme', static::class . '::setup_core', -1 );
-				add_action( 'after_setup_theme', static::class . '::load',        1 );
+				add_action( 'after_setup_theme', static::class . '::load_core',   1 );
+				add_action( 'after_setup_theme', static::class . '::load',        2 );
 
 	} // /init
+
+	/**
+	 * Loads the Theme Core components.
+	 *
+	 * This is loaded before the actual theme components are loaded.
+	 *
+	 * @since 1.0.0
+	 *
+	 * @return void
+	 */
+	public static function load_core() {
+
+		// Processing
+
+			// Loading Theme Core components.
+			foreach ( self::get_core_components() as $init ) {
+				call_user_func( $init );
+			}
+
+	} // /load_core
 
 	/**
 	 * Gets list of theme core components with initialization function reference.
 	 *
 	 * @since 1.0.0
 	 *
-	 * @param array $do_not_load Array of components to remove from the output array.
-	 *
 	 * @return array
 	 */
-	public static function get_core_components( array $do_not_load = array() ): array {
+	public static function get_core_components(): array {
 
 		// Variables
 
@@ -100,7 +119,7 @@ abstract class Abstract_Theme implements Component_Interface {
 				),
 
 				// Minus the components not needed for the particular theme.
-				$do_not_load
+				static::get_removed_core_components()
 			);
 
 
@@ -114,6 +133,21 @@ abstract class Abstract_Theme implements Component_Interface {
 			);
 
 	} // /get_core_components
+
+	/**
+	 * Returns list of theme core component names not to load.
+	 *
+	 * @since 1.0.0
+	 *
+	 * @return array
+	 */
+	public static function get_removed_core_components(): array {
+
+		// Output
+
+			return array();
+
+	} // /get_removed_core_components
 
 	/**
 	 * Sets up the theme core supports.

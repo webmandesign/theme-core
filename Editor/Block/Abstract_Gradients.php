@@ -29,7 +29,7 @@ defined( 'ABSPATH' ) || exit;
 abstract class Abstract_Gradients extends Abstract_JSON_Settings_Color {
 
 	/**
-	 * Initialization.
+	 * Initializes the component.
 	 *
 	 * @since 1.0.0
 	 *
@@ -243,7 +243,8 @@ abstract class Abstract_Gradients extends Abstract_JSON_Settings_Color {
 			return array(
 
 				'grad-10-10' => array(
-					'name'     => esc_html_x( '%s: Color cut, horizontally', '%s: Placeholder for color name.', 'theme-core-textdomain' ),
+					/* translators: %s: Placeholder for color name. */
+					'name'     => esc_html__( '%s: Color cut, horizontally', 'theme-core-textdomain' ),
 					'slug'     => 'COLORSLUG-cut-h',
 					'gradient' => 'linear-gradient('
 						. 'to right,'
@@ -252,7 +253,8 @@ abstract class Abstract_Gradients extends Abstract_JSON_Settings_Color {
 						. ')',
 				),
 				'grad-10-20' => array(
-					'name'     => esc_html_x( '%s: Cut to color, horizontally', '%s: Placeholder for color name.', 'theme-core-textdomain' ),
+					/* translators: %s: Placeholder for color name. */
+					'name'     => esc_html__( '%s: Cut to color, horizontally', 'theme-core-textdomain' ),
 					'slug'     => 'cut-COLORSLUG-h',
 					'gradient' => 'linear-gradient('
 						. 'to left,'
@@ -262,7 +264,8 @@ abstract class Abstract_Gradients extends Abstract_JSON_Settings_Color {
 				),
 
 				'grad-20-10' => array(
-					'name'     => esc_html_x( '%s: Color cut, vertically', '%s: Placeholder for color name.', 'theme-core-textdomain' ),
+					/* translators: %s: Placeholder for color name. */
+					'name'     => esc_html__( '%s: Color cut, vertically', 'theme-core-textdomain' ),
 					'slug'     => 'COLORSLUG-cut-v',
 					'gradient' => 'linear-gradient('
 						. 'to bottom,'
@@ -271,7 +274,8 @@ abstract class Abstract_Gradients extends Abstract_JSON_Settings_Color {
 						. ')',
 				),
 				'grad-20-20' => array(
-					'name'     => esc_html_x( '%s: Cut to color, vertically', '%s: Placeholder for color name.', 'theme-core-textdomain' ),
+					/* translators: %s: Placeholder for color name. */
+					'name'     => esc_html__( '%s: Cut to color, vertically', 'theme-core-textdomain' ),
 					'slug'     => 'cut-COLORSLUG-v',
 					'gradient' => 'linear-gradient('
 						. 'to top,'
@@ -281,7 +285,8 @@ abstract class Abstract_Gradients extends Abstract_JSON_Settings_Color {
 				),
 
 				'grad-30-10' => array(
-					'name'     => esc_html_x( '%s: Color fade, vertically', '%s: Placeholder for color name.', 'theme-core-textdomain' ),
+					/* translators: %s: Placeholder for color name. */
+					'name'     => esc_html__( '%s: Color fade, vertically', 'theme-core-textdomain' ),
 					'slug'     => 'COLORSLUG-fade-v',
 					'gradient' => 'linear-gradient('
 						. 'to bottom,'
@@ -290,7 +295,8 @@ abstract class Abstract_Gradients extends Abstract_JSON_Settings_Color {
 						. ')',
 				),
 				'grad-30-20' => array(
-					'name'     => esc_html_x( '%s: Fade to color, vertically', '%s: Placeholder for color name.', 'theme-core-textdomain' ),
+					/* translators: %s: Placeholder for color name. */
+					'name'     => esc_html__( '%s: Fade to color, vertically', 'theme-core-textdomain' ),
 					'slug'     => 'fade-COLORSLUG-v',
 					'gradient' => 'linear-gradient('
 						. 'to top,'

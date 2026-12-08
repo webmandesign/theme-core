@@ -21,7 +21,7 @@ defined( 'ABSPATH' ) || exit;
 class Page implements Component_Interface {
 
 	/**
-	 * Initialization.
+	 * Initializes the component.
 	 *
 	 * @since 1.0.0
 	 *
@@ -48,10 +48,17 @@ class Page implements Component_Interface {
 
 		// Variables
 
-			$style = 'style="width:1.5em;margin-block-start:-.2em;margin-inline-end:.2em;vertical-align:middle;"';
-			$icon  = str_replace(
+			$icon_style = 'style="'
+				. 'width: 1.5em;'
+				. 'margin-block-start: -.2em;'
+				. 'margin-inline-end: .2em;'
+				. 'vertical-align: middle;'
+				. 'fill: currentColor;'
+				. '"';
+
+			$icon = str_replace(
 				'<svg ',
-				'<svg ' . $style . ' aria-hidden="true" ',
+				"<svg {$icon_style} aria-hidden='true' ",
 				Get::SVG( 'phosphor-hand-waving' )
 			);
 

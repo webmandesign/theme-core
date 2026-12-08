@@ -29,7 +29,7 @@ class Category implements Component_Interface {
 	private static $registered = null;
 
 	/**
-	 * Initialization.
+	 * Initializes the component.
 	 *
 	 * @since 1.0.0
 	 *
@@ -110,6 +110,12 @@ class Category implements Component_Interface {
 			return (array) apply_filters(
 				'webmandesign/theme/pattern/categories',
 				array(
+
+					array(
+						'name'        => 'components',
+						'label'       => _x( 'Components', 'Block pattern category label.', 'theme-core-textdomain' ),
+						'description' => _x( 'Design components.', 'Block pattern category description.', 'theme-core-textdomain' ),
+					),
 
 					array(
 						'name'        => 'events',

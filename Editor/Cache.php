@@ -29,7 +29,7 @@ class Cache implements Component_Interface {
 	public static $data = array();
 
 	/**
-	 * Initialization.
+	 * Initializes the component.
 	 *
 	 * @since 1.0.0
 	 *

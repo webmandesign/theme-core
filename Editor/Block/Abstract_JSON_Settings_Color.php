@@ -41,7 +41,7 @@ abstract class Abstract_JSON_Settings_Color implements Component_Interface {
 	public static $color_names = array();
 
 	/**
-	 * Initialization.
+	 * Initializes the component.
 	 *
 	 * @since 1.0.0
 	 *

@@ -32,7 +32,7 @@ class CSS_Selector {
 				/*
 				 * Button CSS selectors.
 				 *
-				 * @see assets/scss/_setup/_selectors.scss
+				 * @see SCSS setup files for button selectors list.
 				 */
 				'button' => array(
 

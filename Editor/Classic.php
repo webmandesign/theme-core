@@ -24,7 +24,7 @@ defined( 'ABSPATH' ) || exit;
 class Classic implements Component_Interface {
 
 	/**
-	 * Initialization.
+	 * Initializes the component.
 	 *
 	 * @since 1.0.0
 	 *
@@ -151,6 +151,18 @@ class Classic implements Component_Interface {
 			$css .= Styles::get_css( 'classic-editor' );
 
 			if ( ! empty( $css ) ) {
+
+				// Required inline CSS processing:
+
+					// 1. Un-quote a quoted string (`\'` → `'`, `\\` → `\`).
+					$css = stripslashes( $css );
+					// 2. Replace apostrophe HTML entity (`&#x0027;`, `&#39;`) for the actual character.
+					$css = preg_replace( '/&#(x)?0*(?(1)27|39);?/i', "'", $css );
+					// 3. Remove carriage return, newline, and tab.
+					$css = str_replace( array( "\r", PHP_EOL, "\t" ), '', $css );
+					// 4. Quote string with slashes  (`'` → `\'`).
+					$css = addslashes( $css );
+
 				if ( ! isset( $mce_init['content_style'] ) ) {
 					$mce_init['content_style'] = "{$css} ";
 				} else {

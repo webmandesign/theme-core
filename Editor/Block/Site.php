@@ -21,7 +21,7 @@ defined( 'ABSPATH' ) || exit;
 class Site implements Component_Interface {
 
 	/**
-	 * Initialization.
+	 * Initializes the component.
 	 *
 	 * @since 1.0.0
 	 *
@@ -52,30 +52,36 @@ class Site implements Component_Interface {
 
 			global $submenu;
 
-			$style  = 'style="width:1.5em;margin-block-start:-.2em;vertical-align:middle;"';
 			$prefix = Support::get( 'theme_slug' );
 			$items  = array(
 
 				'navigation' => array(
-					'label' => Get::SVG( 'editor-navigation' ) . ' ' . __( 'Navigation', 'theme-core-textdomain' ),
+					'label' => Get::SVG( 'wp-navigation' ) . ' ' . __( 'Navigation', 'theme-core-textdomain' ),
 					'url'   => admin_url( 'site-editor.php?path=/navigation' ),
 				),
 
 				'template_parts' => array(
-					'label' => Get::SVG( 'editor-template-parts' ) . ' ' . _x( 'Parts', 'Template Parts', 'theme-core-textdomain' ),
+					'label' => Get::SVG( 'wp-template-parts' ) . ' ' . _x( 'Parts', 'Template Parts', 'theme-core-textdomain' ),
 					'url'   => admin_url( 'site-editor.php?postType=wp_template_part' ),
 				),
 
 				'templates' => array(
-					'label' => Get::SVG( 'editor-templates' ) . ' ' . __( 'Templates', 'theme-core-textdomain' ),
+					'label' => Get::SVG( 'wp-templates' ) . ' ' . __( 'Templates', 'theme-core-textdomain' ),
 					'url'   => admin_url( 'site-editor.php?postType=wp_template' ),
 				),
 
 				'patterns' => array(
-					'label' => Get::SVG( 'editor-patterns' ) . ' ' . __( 'Patterns', 'theme-core-textdomain' ),
+					'label' => Get::SVG( 'wp-patterns' ) . ' ' . __( 'Patterns', 'theme-core-textdomain' ),
 					'url'   => admin_url( 'site-editor.php?postType=wp_block' ),
 				),
 			);
+
+			$icon_style = 'style="'
+				. 'width: 1.5em;'
+				. 'margin-block-start: -.2em;'
+				. 'vertical-align: middle;'
+				. 'fill: currentColor;'
+				. '"';
 
 
 		// Processing
@@ -85,7 +91,7 @@ class Site implements Component_Interface {
 
 				$args['label'] = str_replace(
 					'<svg ',
-					"<svg {$style} ",
+					"<svg {$icon_style} ",
 					$args['label']
 				);
 

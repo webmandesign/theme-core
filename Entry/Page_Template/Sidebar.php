@@ -38,7 +38,7 @@ class Sidebar implements Component_Interface {
 	public static $has_sidebar = null;
 
 	/**
-	 * Initialization.
+	 * Initializes the component.
 	 *
 	 * @since 1.0.0
 	 *

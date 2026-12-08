@@ -45,7 +45,7 @@ class Notification implements Component_Interface {
 	private static $remote_data = null;
 
 	/**
-	 * Initialization.
+	 * Initializes the component.
 	 *
 	 * @since 1.0.0
 	 *

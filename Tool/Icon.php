@@ -118,38 +118,33 @@ class Icon {
 			 */
 			return (array) apply_filters( 'webmandesign/theme/icon/replaces', array(
 
-				/*
-				 * Using bold Phosphor arrow icons.
-				 * @link https://icon-sets.iconify.design/ph/?icon-filter=arrow&suffixes=Bold
-				 */
-
 				// '←|&larr;' => '{i:arrow-left}',
-				'←|&larr;' => 'icon-arrow-left',
+				'←|&larr;' => 'phosphor-arrow-left',
 				// '→|&rarr;' => '{i:arrow-right}',
-				'→|&rarr;' => 'icon-arrow-right',
+				'→|&rarr;' => 'phosphor-arrow-right',
 				// '↑|&uarr;' => '{i:arrow-up}',
-				'↑|&uarr;' => 'icon-arrow-up',
+				'↑|&uarr;' => 'phosphor-arrow-up',
 				// '↓|&darr;' => '{i:arrow-down}',
-				'↓|&darr;' => 'icon-arrow-down',
+				'↓|&darr;' => 'phosphor-arrow-down',
 
 				// '↖|&#8598;' => '{i:arrow-up-left}',
-				'↖|&#8598;' => 'icon-arrow-up-left',
+				'↖|&#8598;' => 'phosphor-arrow-up-left',
 				// '↗|&#8599;' => '{i:arrow-up-right}',
-				'↗|&#8599;' => 'icon-arrow-up-right',
+				'↗|&#8599;' => 'phosphor-arrow-up-right',
 				// '↘|&#8600;' => '{i:arrow-down-right}',
-				'↘|&#8600;' => 'icon-arrow-down-right',
+				'↘|&#8600;' => 'phosphor-arrow-down-right',
 				// '↙|&#8601;' => '{i:arrow-down-left}',
-				'↙|&#8601;' => 'icon-arrow-down-left',
+				'↙|&#8601;' => 'phosphor-arrow-down-left',
 
 				// '«|&laquo;' => '{i:previous}',
-				'«|&laquo;' => 'icon-previous',
+				'«|&laquo;' => 'phosphor-caret-double-left',
 				// '»|&raquo;' => '{i:next}',
-				'»|&raquo;' => 'icon-next',
+				'»|&raquo;' => 'phosphor-caret-double-right',
 
-				// '{i:>}|{I:>}' => '{i:chevron-right}',
-				'{i:>}|{I:>}' => 'icon-chevron-right',
-				// '{i:<}|{I:<}' => '{i:chevron-left}',
-				'{i:<}|{I:<}' => 'icon-chevron-left',
+				// '{i:>}|{i:&gt;}|{I:>}|{I:&gt;}' => '{i:chevron-right}',
+				'{i:>}|{i:&gt;}|{I:>}|{I:&gt;}' => 'phosphor-caret-right',
+				// '{i:<}|{i:&lt;}|{I:<}|{I:&lt;}' => '{i:chevron-left}',
+				'{i:<}|{i:&lt;}|{I:<}|{I:&lt;}' => 'phosphor-caret-left',
 			) );
 
 	} // /get_replaces
