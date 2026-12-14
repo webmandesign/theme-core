@@ -11,6 +11,7 @@ namespace WebManDesign\Theme\Header;
 
 use WebManDesign\Theme\{
 	Component_Interface,
+	Support,
 	Demo\Value,
 	Tool\Get,
 };
@@ -87,7 +88,7 @@ class Body_Class implements Component_Interface {
 				}
 			}
 
-			if ( (bool) Get::option( 'watch-scroll' ) ) {
+			if ( (bool) Support::get( 'watch-scroll' ) ) {
 				$classes[] = 'is-watching-scroll';
 			}
 

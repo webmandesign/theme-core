@@ -18,6 +18,7 @@
 
 namespace WebManDesign\Theme\Update;
 
+use WP_Error;
 use WebManDesign\Theme\{
 	Component_Interface,
 	Support,
@@ -32,17 +33,17 @@ class Notification implements Component_Interface {
 	 * Time until cache transient expires, in seconds. (Time To Live)
 	 *
 	 * @since 1.0.0
-	 * @var string
+	 * @var int
 	 */
-	private static $transient_cache_ttl = 3 * DAY_IN_SECONDS;
+	private static int $transient_cache_ttl = 3 * DAY_IN_SECONDS;
 
 	/**
 	 * Soft cached retrieved remote data.
 	 *
 	 * @since 1.0.0
-	 * @var string
+	 * @var null|array|WP_Error
 	 */
-	private static $remote_data = null;
+	private static null|array|WP_Error $remote_data = null;
 
 	/**
 	 * Initializes the component.
@@ -55,7 +56,11 @@ class Notification implements Component_Interface {
 
 		// Requirements check
 
-			if ( ! current_user_can( 'update_themes' ) ) {
+			if (
+				! current_user_can( 'update_themes' )
+				// Skip theme update check for development versions.
+				|| version_compare( Support::get( 'version' ), '1.0.0', '<' )
+			) {
 				return;
 			}
 
@@ -80,11 +85,11 @@ class Notification implements Component_Interface {
 	 *
 	 * @since 1.0.0
 	 *
-	 * @param $data Transient value.
+	 * @param bool|object $data Transient value.
 	 *
-	 * @return object
+	 * @return bool|object
 	 */
-	public static function set( $value ) {
+	public static function set( bool|object $value ): bool|object {
 
 		// Variables
 
@@ -116,7 +121,8 @@ class Notification implements Component_Interface {
 
 				// We don't have to run this again.
 				remove_filter( current_filter(), __METHOD__ );
-			} else {
+
+			} elseif ( isset( $value->response[ $theme ] ) ) {
 
 				/*
 				 * We still need to remove a response obtained by WordPress
@@ -141,9 +147,9 @@ class Notification implements Component_Interface {
 	 *
 	 * @since 1.0.0
 	 *
-	 * @return mixed Cache transient value or array of data.
+	 * @return bool|array Cache transient value or array of data.
 	 */
-	private static function get_update_data() {
+	private static function get_update_data(): bool|array {
 
 		// Variables
 
@@ -169,7 +175,7 @@ class Notification implements Component_Interface {
 					&& isset( self::$remote_data['body'] )
 				) {
 
-					$data_remote = json_decode( self::$remote_data['body'], true );
+					$data_remote = json_decode( self::$remote_data['body'], associative: true );
 
 					// Controlling TTL with remote data.
 					if ( isset( $data_remote['ttl'] ) ) {
@@ -188,7 +194,7 @@ class Notification implements Component_Interface {
 				}
 
 				// Cache the data in transient.
-				set_site_transient( self::get_transient_name(), $data, $ttl );
+				set_site_transient( self::get_transient_name(), $data, absint( $ttl ) );
 			}
 
 

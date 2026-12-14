@@ -100,7 +100,7 @@ class Block implements Component_Interface {
 			 *
 			 * @since 1.0.0
 			 *
-			 * @param mixed $pre Default: false. If not false, method returns this value.
+			 * @param bool|string $pre Default: false. If not false, method returns this value.
 			 */
 			$pre = apply_filters( 'pre/webmandesign/theme/content/get_paged_info', false );
 

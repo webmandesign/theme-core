@@ -166,9 +166,13 @@ class Color {
 	 * @param int    $threshold      Darkness threshold for comparison. [ 0 - 255 ]
 	 * @param bool   $check_contrast Use accessibility color contrast check instead of threshold.
 	 *
-	 * @return boolean
+	 * @return bool
 	 */
-	public static function is_dark( string $color = '', int $threshold = 128, bool $check_contrast = true ): bool {
+	public static function is_dark(
+		string $color          = '',
+		int    $threshold      = 128,
+		bool   $check_contrast = true
+	): bool {
 
 		// Variables
 
@@ -211,9 +215,13 @@ class Color {
 	 * @param int    $threshold
 	 * @param bool   $check_contrast
 	 *
-	 * @return boolean
+	 * @return bool
 	 */
-	public static function is_light( string $color = '', int $threshold = 128, bool $check_contrast = true ): bool {
+	public static function is_light(
+		string $color          = '',
+		int    $threshold      = 128,
+		bool   $check_contrast = true
+	): bool {
 
 		// Output
 

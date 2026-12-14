@@ -22,7 +22,7 @@ class Script {
 	 * @since 1.0.0
 	 * @var array
 	 */
-	private static $handles = array();
+	private static array $handles = array();
 
 	/**
 	 * Enqueues the asset.
@@ -52,7 +52,7 @@ class Script {
 			if ( $args['register'] ) {
 
 				// Register the script if it's not registered yet.
-				if ( ! in_array( $args['handle'], self::$handles, true ) ) {
+				if ( ! in_array( $args['handle'], self::$handles, strict: true ) ) {
 					self::register( $args );
 				}
 

@@ -27,7 +27,11 @@ class URL {
 	 *
 	 * @return string
 	 */
-	public static function get( string $type = 'image', string $filename = '', string $context = '' ): string {
+	public static function get(
+		string $type     = 'image',
+		string $filename = '',
+		string $context  = ''
+	): string {
 
 		// Variables
 

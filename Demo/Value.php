@@ -29,7 +29,7 @@ class Value implements Component_Interface {
 	 * @since 1.0.0
 	 * @var array
 	 */
-	private static $value = array(
+	private static array $value = array(
 		'_colors' => null,
 		'_layout' => null,
 	);
@@ -68,11 +68,16 @@ class Value implements Component_Interface {
 	 *
 	 * @return null|int|string
 	 */
-	public static function get( string $option, string $condition = '', string $value_true = '', string $value_false = '' ) {
+	public static function get(
+		string $option,
+		string $condition   = '',
+		string $value_true  = '',
+		string $value_false = ''
+	): null|int|string {
 
 		// Variables
 
-			if ( in_array( self::$value['_colors'], array( null, false ), true ) ) {
+			if ( in_array( self::$value['_colors'], array( null, false ), strict: true ) ) {
 
 				self::$value['_colors'] = (array) Colors::get_palette( 'theme' ) ?? array();
 				self::$value['_layout'] = (array) Get::option( 'settings.layout' );

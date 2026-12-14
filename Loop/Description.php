@@ -9,6 +9,7 @@
 
 namespace WebManDesign\Theme\Loop;
 
+use WP_Block;
 use WebManDesign\Theme\Component_Interface;
 
 // Exit if accessed directly.
@@ -77,7 +78,11 @@ class Description implements Component_Interface {
 	 *
 	 * @return string
 	 */
-	public static function render_block_core_term_description( $attributes, $content, $block ): string {
+	public static function render_block_core_term_description(
+		array    $attributes,
+		string   $content,
+		WP_Block $block
+	): string {
 
 		// Requirements check
 

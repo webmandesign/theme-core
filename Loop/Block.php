@@ -55,7 +55,11 @@ class Block implements Component_Interface {
 	 *
 	 * @return string
 	 */
-	public static function render__cover_link( string $block_content, array $block, WP_Block $instance ): string {
+	public static function render__cover_link(
+		string   $block_content,
+		array    $block,
+		WP_Block $instance
+	): string {
 
 		// Processing
 

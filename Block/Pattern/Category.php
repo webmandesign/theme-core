@@ -26,7 +26,7 @@ class Category implements Component_Interface {
 	 * @since 1.0.0
 	 * @var null|array
 	 */
-	private static $registered = null;
+	private static ?array $registered = null;
 
 	/**
 	 * Initializes the component.

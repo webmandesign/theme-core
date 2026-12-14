@@ -53,15 +53,18 @@ class Related_Posts implements Component_Interface {
 	 *
 	 * @return array
 	 */
-	public static function block_context( array $context, array $parsed_block, null|WP_Block $parent_block ): array {
+	public static function block_context(
+		array     $context,
+		array     $parsed_block,
+		?WP_Block $parent_block
+	): array {
 
 		// Processing
 
 			if (
 				is_singular()
 				&& 'core/post-template' === $parsed_block['blockName']
-				&& isset( $parent_block->attributes['className'] )
-				&& false !== stripos( $parent_block->attributes['className'], 'related-posts' )
+				&& false !== stripos( ( $parent_block->attributes['className'] ?? '' ), 'related-posts' )
 			) {
 
 				$post_type = get_post_type();
@@ -85,8 +88,8 @@ class Related_Posts implements Component_Interface {
 						'order' => 'rand',
 
 						// Optional Query block attributes to override this related posts default setup.
-						'taxonomy' => trim( ( $parent_block->attributes['query']['relatedBy'] ?? $taxonomy ) ),
-						'siblings' => $parent_block->attributes['query']['siblingsOnly'] ?? true,
+						'taxonomy' => trim( (string) ( $parent_block->attributes['query']['relatedBy'] ?? $taxonomy ) ),
+						'siblings' => (bool) ( $parent_block->attributes['query']['siblingsOnly'] ?? true ),
 					)
 				);
 
@@ -112,7 +115,7 @@ class Related_Posts implements Component_Interface {
 						);
 
 						foreach ( $terms as $term ) {
-							$tax_query[ $args['taxonomy'] ][] = $term->term_id;
+							$tax_query[ $args['taxonomy'] ][] = $term->term_id ?? 0;
 						}
 
 						$context['query']['taxQuery'] = $tax_query;

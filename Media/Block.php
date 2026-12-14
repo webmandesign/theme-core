@@ -146,7 +146,11 @@ class Block implements Component_Interface {
 	 *
 	 * @return string
 	 */
-	public static function render__cover_term_thumbnail( string $block_content, array $block, WP_Block $instance ): string {
+	public static function render__cover_term_thumbnail(
+		string   $block_content,
+		array    $block,
+		WP_Block $instance
+	): string {
 
 		// Processing
 
@@ -186,7 +190,7 @@ class Block implements Component_Interface {
 					$meta_key = (string) apply_filters(
 						'webmandesign/theme/taxonomy/meta/thumbnail',
 						'thumbnail',
-						$instance->context['taxonomy']
+						(string) $instance?->context['taxonomy']
 					);
 
 					/**
@@ -194,16 +198,16 @@ class Block implements Component_Interface {
 					 *
 					 * @since 1.0.0
 					 *
-					 * @param int|string|array $thumb
-					 * @param string           $term_id
-					 * @param string           $taxonomy
-					 * @param string           $meta_key
+					 * @param bool|int|string|array $thumb
+					 * @param string                $term_id
+					 * @param string                $taxonomy
+					 * @param string                $meta_key
 					 */
 					$thumb = apply_filters(
 						'webmandesign/theme/block/cover/image/taxonomy',
 						get_term_meta( $term->term_id, $meta_key, true ),
-						$instance->context['termId'],
-						$instance->context['taxonomy'],
+						(string) $instance?->context['termId'],
+						(string) $instance?->context['taxonomy'],
 						$meta_key
 					);
 

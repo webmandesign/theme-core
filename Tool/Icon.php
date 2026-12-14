@@ -101,7 +101,7 @@ class Icon {
 	 *
 	 * @param string $content
 	 *
-	 * @return string
+	 * @return array
 	 */
 	public static function get_replaces(): array {
 

@@ -11,6 +11,8 @@
 
 namespace WebManDesign\Theme\Editor\Block;
 
+use WP_Theme_JSON_Data;
+use WP_Theme_JSON_Data_Gutenberg;
 use WebManDesign\Theme\{
 	Component_Interface,
 	Customize\Colors,
@@ -29,7 +31,7 @@ abstract class Abstract_JSON_Settings_Color implements Component_Interface {
 	 * @since 1.0.0
 	 * @var array
 	 */
-	public static $color_palette = array();
+	public static array $color_palette = array();
 
 	/**
 	 * Color palette slug and name/label pairs soft cache.
@@ -38,7 +40,7 @@ abstract class Abstract_JSON_Settings_Color implements Component_Interface {
 	 * @since 1.0.0
 	 * @var array
 	 */
-	public static $color_names = array();
+	public static array $color_names = array();
 
 	/**
 	 * Initializes the component.
@@ -107,7 +109,9 @@ abstract class Abstract_JSON_Settings_Color implements Component_Interface {
 	 *
 	 * @return WP_Theme_JSON_Data|WP_Theme_JSON_Data_Gutenberg
 	 */
-	public static function replace( $theme_json ) {
+	public static function replace(
+		WP_Theme_JSON_Data|WP_Theme_JSON_Data_Gutenberg $theme_json
+	): WP_Theme_JSON_Data|WP_Theme_JSON_Data_Gutenberg {
 
 		// Requirements check
 

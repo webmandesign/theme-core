@@ -61,15 +61,11 @@ class Link implements Component_Interface {
 	 *
 	 * @since 1.0.0
 	 *
-	 * @param string $id      Link target element ID.
-	 * @param string $text    Link text.
-	 * @param string $class   Additional link CSS classes.
-	 * @param string $html    Output html, use "%s" for the actual link output.
-	 * @param string $id_attr Link `id` attribute.
+	 * @param array $args
 	 *
 	 * @return string
 	 */
-	public static function get_skip( string $id = 'content', string $text = '', string $class = '', string $html = '%s', string $id_attr = '' ): string {
+	public static function get_skip( array $args ): string {
 
 		// Pre
 
@@ -81,41 +77,51 @@ class Link implements Component_Interface {
 			 *
 			 * @since 1.0.0
 			 *
-			 * @param bool|string $pre     Default: false. If not false, method returns this value.
-			 * @param string      $id      Link target element ID.
-			 * @param string      $text    Link text.
-			 * @param string      $class   Additional link CSS classes.
-			 * @param string      $html    Output html, use "%s" for actual link output.
-			 * @param string      $id_attr Link `id` attribute.
+			 * @param bool|string $pre  Default: false. If not false, method returns this value.
+			 * @param array       $args
 			 */
-			$pre = apply_filters( 'pre/webmandesign/theme/a11y/link/get_skip', false, $id, $text, $class, $html, $id_attr );
+			$pre = apply_filters( 'pre/webmandesign/theme/a11y/link/get_skip', false, $args );
 
 			if ( false !== $pre ) {
 				return (string) $pre;
 			}
 
 
+		// Variables
+
+			$args = array_map(
+				fn( $value ) => (string) $value,
+				wp_parse_args( $args, array(
+					'id'      => 'content',
+					'text'    => '',
+					'class'   => '',
+					'html'    => '%s',
+					'id_attr' => '',
+				) )
+			);
+
+
 		// Processing
 
-			if ( empty( $text ) ) {
-				$text = __( 'Skip to main content', 'theme-core-textdomain' );
+			if ( empty( $args['text'] ) ) {
+				$args['text'] = __( 'Skip to main content', 'theme-core-textdomain' );
 			}
 
-			if ( ! empty( $id_attr ) ) {
-				$id_attr = ' id="' . esc_attr( trim( $id_attr ) ) . '"';
+			if ( ! empty( $args['id_attr'] ) ) {
+				$args['id_attr'] = ' id="' . esc_attr( trim( $args['id_attr'] ) ) . '"';
 			}
 
 
 		// Output
 
 			return sprintf(
-				$html,
+				$args['html'],
 				'<a'
-				. ' href="#' . esc_attr( trim( $id ) ) . '"'
-				. ' class="' . esc_attr( trim( 'skip-link screen-reader-text ' . $class ) ) . '"'
-				. $id_attr
+				. ' href="#' . esc_attr( trim( $args['id'] ) ) . '"'
+				. ' class="' . esc_attr( trim( 'skip-link screen-reader-text ' . $args['class'] ) ) . '"'
+				. $args['id_attr']
 				. '>'
-				. esc_html( $text )
+				. esc_html( $args['text'] )
 				. '</a>'
 			);
 
@@ -126,25 +132,15 @@ class Link implements Component_Interface {
 	 *
 	 * @since 1.0.0
 	 *
-	 * @param string $id      Link target element ID.
-	 * @param string $text    Link text.
-	 * @param string $class   Additional link CSS classes.
-	 * @param string $html    Output html, use "%s" for the actual link output.
-	 * @param string $id_attr Link `id` attribute.
+	 * @param array $args
 	 *
 	 * @return void
 	 */
-	public static function the_skip( string $id = 'content', string $text = '', string $class = '', string $html = '%s', string $id_attr = '' ) {
+	public static function the_skip( array $args ) {
 
 		// Output
 
-			echo self::get_skip(
-				$id,
-				$text,
-				$class,
-				$html,
-				$id_attr
-			);
+			echo self::get_skip( $args );
 
 	} // /the_skip
 

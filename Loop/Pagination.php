@@ -164,7 +164,7 @@ class Pagination implements Component_Interface {
 				global $wp_query;
 
 				$post_id  = get_the_ID();
-				$comments = $wp_query->comments;
+				$comments = $wp_query->comments ?? array();
 
 				// If comments aren't set yet, query them manually.
 				if ( empty( $comments ) && $post_id ) {
@@ -202,7 +202,11 @@ class Pagination implements Component_Interface {
 	 *
 	 * @return string
 	 */
-	public static function html( string $content = '', int $total = -1, int $current = -1 ): string {
+	public static function html(
+		string $content = '',
+		int    $total   = -1,
+		int    $current = -1
+	): string {
 
 		// Variables
 

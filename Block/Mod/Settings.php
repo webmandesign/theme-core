@@ -129,9 +129,10 @@ class Settings implements Component_Interface {
 						break;
 
 					case 'core/image':
-						$settings['supports']['color']['background'] =
-						$settings['supports']['color']['text']       =
-						$settings['supports']['color']['gradients']  = true;
+						$settings['supports']['color']['text']                 =
+						$settings['supports']['color']['gradients']            =
+						$settings['supports']['color']['background']           =
+						$settings['supports']['dimensions']['minHeight']       =
 						$settings['supports']['background']['backgroundImage'] = true;
 
 						// Adding duotone support for SVG in Image block.
@@ -147,15 +148,16 @@ class Settings implements Component_Interface {
 						break;
 
 					case 'core/post-featured-image':
-						$settings['supports']['color']['background'] =
-						$settings['supports']['color']['gradients']  = true;
+						$settings['supports']['color']['gradients']            =
+						$settings['supports']['color']['background']           =
+						$settings['supports']['dimensions']['minHeight']       =
 						$settings['supports']['background']['backgroundImage'] = true;
 						break;
 
 					case 'core/post-navigation-link':
-						$settings['supports']['__experimentalBorder'] =
+						$settings['supports']['spacing']['margin']    = // 7.2+
 						$settings['supports']['spacing']['padding']   =
-						$settings['supports']['spacing']['margin']    = true; // 7.2+
+						$settings['supports']['__experimentalBorder'] = true;
 						break;
 
 					case 'core/search':
@@ -168,9 +170,9 @@ class Settings implements Component_Interface {
 						break;
 
 					case 'core/site-logo':
-						$settings['supports']['__experimentalBorder'] =
+						$settings['supports']['color']['gradients']   =
 						$settings['supports']['color']['background']  =
-						$settings['supports']['color']['gradients']   = true;
+						$settings['supports']['__experimentalBorder'] = true;
 						break;
 
 					case 'core/tag-cloud':
@@ -179,9 +181,9 @@ class Settings implements Component_Interface {
 						break;
 
 					case 'core/template-part':
-						$settings['supports']['dimensions']['minHeight'] =
+						$settings['supports']['spacing']['margin']       =
 						$settings['supports']['position']['sticky']      =
-						$settings['supports']['spacing']['margin']       = true;
+						$settings['supports']['dimensions']['minHeight'] = true;
 						break;
 			}
 

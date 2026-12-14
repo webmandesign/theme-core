@@ -118,7 +118,7 @@ class Scripts implements Component_Interface {
 
 		// Requirements check
 
-			if ( ! (bool) Get::option( 'watch-scroll' ) ) {
+			if ( ! (bool) Support::get( 'watch-scroll' ) ) {
 				return;
 			}
 

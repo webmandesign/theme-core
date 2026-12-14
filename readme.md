@@ -23,7 +23,7 @@ This is a minimal setup example, presuming:
 
 `includes/theme/Theme.php` file content:
 ```php
-<?php
+<?php // includes/theme/Theme.php
 
 namespace My_Example_Theme;
 
@@ -48,7 +48,7 @@ class Theme extends Abstract_Theme {
 
 `functions.php` file content:
 ```php
-<?php
+<?php // functions.php
 
 namespace My_Example_Theme;
 

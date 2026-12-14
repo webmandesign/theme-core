@@ -20,7 +20,7 @@ class Support {
 	 * @since 1.0.0
 	 * @var null|array
 	 */
-	private static $options = null;
+	private static ?array $options = null;
 
 	/**
 	 * Gets theme core support option value.
@@ -29,9 +29,9 @@ class Support {
 	 *
 	 * @param string $option
 	 *
-	 * @return mixed
+	 * @return null|bool|int|string|array
 	 */
-	public static function get( string $option ) {
+	public static function get( string $option ): null|bool|int|string|array {
 
 		// Variables
 
@@ -87,25 +87,6 @@ class Support {
 			$template = get_template();
 			$defaults = array(
 
-				'priority_render' => 15,
-
-				'page_templates' => array(),
-
-				'block_mods' => array(
-					'Buttons',
-					'Settings',
-					'Variations',
-				),
-
-				'block_bindings' => array(
-					'site-title',
-				),
-
-				'block_editor_settings' => array(
-					'imageDefaultSize'                   => 'full',
-					'disableContentOnlyForTemplateParts' => true,
-				),
-
 				'assets' => array(
 
 					'css' => array(
@@ -116,19 +97,36 @@ class Support {
 						'welcome'         => 'welcome.css',
 					),
 
-					'js' => array(
-						'block-mods'       => 'block-mods.min.js',
-						'block-variations' => 'block-variations.min.js',
-						'editor-ui-block'  => 'editor-ui-block.min.js',
-					),
+					'editor_versioning' => true,
 
 					'extension' => array(
 						'image' => '.webp',
 						'video' => '.mp4',
 					),
 
-					'editor_versioning' => true,
+					'js' => array(
+						'block-mods'       => 'block-mods.min.js',
+						'block-variations' => 'block-variations.min.js',
+						'editor-ui-block'  => 'editor-ui-block.min.js',
+					),
 				),
+
+				'block_bindings' => array(
+					'site-title',
+				),
+
+				'block_editor_settings' => array(
+					'disableContentOnlyForTemplateParts' => true,
+					'imageDefaultSize'                   => 'full',
+				),
+
+				'block_mods' => array(
+					'Buttons',
+					'Settings',
+					'Variations',
+				),
+
+				'page_templates' => array(),
 
 				'path' => array(
 					'assets'    => 'assets/',
@@ -139,10 +137,16 @@ class Support {
 					'js'        => 'assets/js/dist/',
 				),
 
+				'priority_render' => 15,
+
+				'unlink-homepage-logo' => true,
+
 				'update' => array(
 					'notification' => false,
 					'version_url'  => 'https://raw.githubusercontent.com/webmandesign/updates/master/themes/versions.json',
 				),
+
+				'watch-scroll' => false,
 			);
 
 

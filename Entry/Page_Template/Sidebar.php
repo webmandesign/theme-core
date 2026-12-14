@@ -27,7 +27,7 @@ class Sidebar implements Component_Interface {
 	 * @since 1.0.0
 	 * @var string
 	 */
-	public static $slug = 'custom-with-sidebar';
+	public static string $slug = 'custom-with-sidebar';
 
 	/**
 	 * Soft cache for sidebar status.
@@ -81,7 +81,7 @@ class Sidebar implements Component_Interface {
 
 		// Processing
 
-			if ( in_array( self::$has_sidebar, array( false, 0, '0' ), true ) ) {
+			if ( in_array( self::$has_sidebar, array( false, 0, '0' ), strict: true ) ) {
 
 				$post_types = array( 'wp_template_part', 'wp_template' );
 				$slugs      = array(

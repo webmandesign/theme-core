@@ -53,7 +53,7 @@ class Component implements Component_Interface {
 			add_theme_support(
 				'custom-logo',
 				array(
-					'unlink-homepage-logo' => (bool) Get::option( 'unlink-homepage-logo' ),
+					'unlink-homepage-logo' => (bool) Support::get( 'unlink-homepage-logo' ),
 				)
 			);
 

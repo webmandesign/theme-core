@@ -27,7 +27,7 @@ class Get {
 	 * @since 1.0.0
 	 * @var null|array
 	 */
-	private static $global_json = null;
+	private static ?array $global_json = null;
 
 	/**
 	 * Returns settings and styles (options) from merged core, theme, and user global JSON data.
@@ -48,7 +48,7 @@ class Get {
 	 *
 	 * @return mixed
 	 */
-	public static function option( string $path, $default = null ) {
+	public static function option( string $path, mixed $default = null ): mixed {
 
 		// Requirements check
 
@@ -80,13 +80,13 @@ class Get {
 				);
 			}
 
-			// Default theme option path.
+			// Default theme custom option path.
 			if (
 				! str_starts_with( $path, 'USER.' )
 				&& ! str_starts_with( $path, 'settings.' )
 				&& ! str_starts_with( $path, 'styles.' )
 			) {
-				$path = "settings.custom.option.{$path}";
+				$path = "settings.custom.{$path}";
 			}
 
 
@@ -112,9 +112,9 @@ class Get {
 			/**
 			 * Filters the theme option output value.
 			 *
-			 * The dynamic portion of the hook name, `$path`, refers to the JSON path
-			 * for the option within `theme.json` file.
-			 * For example, 'settings.custom.option.watch-scroll', or 'settings.layout'.
+			 * The dynamic portion of the hook name, `$path`, refers to the
+			 * JSON path for the option within `theme.json` file.
+			 * Example: 'settings.layout'.
 			 *
 			 * @since 1.0.0
 			 *
@@ -138,7 +138,11 @@ class Get {
 	 *
 	 * @return mixed
 	 */
-	public static function deep( array $input_array, string|array $path, $default_value = null ) {
+	public static function deep(
+		array        $input_array,
+		string|array $path,
+		mixed        $default_value = null
+	): mixed {
 
 		// Variables
 

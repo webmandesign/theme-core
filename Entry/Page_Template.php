@@ -9,6 +9,8 @@
 
 namespace WebManDesign\Theme\Entry;
 
+use WP_Theme_JSON_Data;
+use WP_Theme_JSON_Data_Gutenberg;
 use WebManDesign\Theme\{
 	Component_Interface,
 	Support,
@@ -57,7 +59,9 @@ class Page_Template implements Component_Interface {
 	 *
 	 * @return WP_Theme_JSON_Data|WP_Theme_JSON_Data_Gutenberg
 	 */
-	public static function public_post_type_custom_templates( $theme_json ) {
+	public static function public_post_type_custom_templates(
+		WP_Theme_JSON_Data|WP_Theme_JSON_Data_Gutenberg $theme_json
+	): WP_Theme_JSON_Data|WP_Theme_JSON_Data_Gutenberg {
 
 		// Variables
 
@@ -111,9 +115,9 @@ class Page_Template implements Component_Interface {
 	 *
 	 * @param array $settings
 	 *
-	 * @return mixed
+	 * @return array
 	 */
-	public static function default_custom_template_content( array $settings ) {
+	public static function default_custom_template_content( array $settings ): array {
 
 		// Processing
 

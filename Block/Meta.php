@@ -22,7 +22,7 @@ class Meta {
 	 * @since 1.0.0
 	 * @var array
 	 */
-	private static $viewports = array(
+	private static array $viewports = array(
 
 		'desktop' => array(
 			'tablet' => false,
@@ -51,7 +51,7 @@ class Meta {
 	 * @since 1.0.0
 	 * @var array
 	 */
-	private static $excluded_categories = array(
+	private static array $excluded_categories = array(
 
 		// WordPress core categories, where there is really
 		// no need to use "Category Name" as pattern meta name.

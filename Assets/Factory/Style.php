@@ -20,7 +20,7 @@ class Style {
 	 * @since 1.0.0
 	 * @var array
 	 */
-	private static $handles = array();
+	private static array $handles = array();
 
 	/**
 	 * Enqueues the asset.
@@ -50,7 +50,7 @@ class Style {
 			if ( $args['register'] ) {
 
 				// Register the style if it's not registered yet.
-				if ( ! in_array( $args['handle'], self::$handles, true ) ) {
+				if ( ! in_array( $args['handle'], self::$handles, strict: true ) ) {
 					self::register( $args );
 				}
 

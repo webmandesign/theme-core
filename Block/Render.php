@@ -127,7 +127,11 @@ class Render implements Component_Interface {
 
 				$html->next_tag();
 				$html->add_class( 'has-block-gap' );
-				$html->set_attribute( 'style', '--theme--css--block-gap:' . implode( ' ', $gap ) . ';' . (string) $html->get_attribute( 'style' ) );
+				$html->set_attribute(
+					'style',
+					'--theme--css--block-gap:' . esc_attr( implode( ' ', $gap ) ) . ';'
+					. (string) $html->get_attribute( 'style' )
+				);
 
 				$block_content = $html->get_updated_html();
 			}

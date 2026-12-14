@@ -26,7 +26,7 @@ class Cache implements Component_Interface {
 	 * @since 1.0.0
 	 * @var array
 	 */
-	public static $data = array();
+	public static array $data = array();
 
 	/**
 	 * Initializes the component.
@@ -57,7 +57,7 @@ class Cache implements Component_Interface {
 	 *
 	 * @return null|array
 	 */
-	public static function get( string $scope = '' ): null|array {
+	public static function get( string $scope = '' ): ?array {
 
 		// Requirements check
 

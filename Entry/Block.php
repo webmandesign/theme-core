@@ -53,12 +53,12 @@ class Block implements Component_Interface {
 	 *
 	 * @since 1.0.0
 	 *
-	 * @param string|null $pre_render The rendered content.
+	 * @param null|string $pre_render The rendered content.
 	 * @param array       $block      The block being rendered.
 	 *
-	 * @return string|null
+	 * @return null|string
 	 */
-	public static function pre_render__comments( $pre_render, array $block ) {
+	public static function pre_render__comments( ?string $pre_render, array $block ): ?string {
 
 		// Processing
 
@@ -84,12 +84,12 @@ class Block implements Component_Interface {
 	 *
 	 * @since 1.0.0
 	 *
-	 * @param string|null $pre_render The rendered content.
+	 * @param null|string $pre_render The rendered content.
 	 * @param array       $block      The block being rendered.
 	 *
-	 * @return string|null
+	 * @return null|string
 	 */
-	public static function pre_render__is_displayed_on( $pre_render, array $block ) {
+	public static function pre_render__is_displayed_on( ?string $pre_render, array $block ): ?string {
 
 		// Variables
 
@@ -124,12 +124,12 @@ class Block implements Component_Interface {
 	 *
 	 * @since 1.0.0
 	 *
-	 * @param string|null $pre_render The rendered content.
+	 * @param null|string $pre_render The rendered content.
 	 * @param array       $block      The block being rendered.
 	 *
-	 * @return string|null
+	 * @return null|string
 	 */
-	public static function pre_render__is_hidden_on( $pre_render, array $block ) {
+	public static function pre_render__is_hidden_on( ?string $pre_render, array $block ): ?string {
 
 		// Variables
 
@@ -170,12 +170,12 @@ class Block implements Component_Interface {
 	 *
 	 * @since 1.0.0
 	 *
-	 * @param string|null $pre_render The rendered content.
+	 * @param null|string $pre_render The rendered content.
 	 * @param array       $block      The block being rendered.
 	 *
-	 * @return string|null
+	 * @return null|string
 	 */
-	public static function pre_render__password_protected( $pre_render, array $block ) {
+	public static function pre_render__password_protected( ?string $pre_render, array $block ): ?string {
 
 		// Processing
 

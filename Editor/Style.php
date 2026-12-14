@@ -27,7 +27,7 @@ class Style implements Component_Interface {
 	 * @since 1.0.0
 	 * @var null|bool
 	 */
-	private static $versioning_allowed = null;
+	private static ?bool $versioning_allowed = null;
 
 	/**
 	 * Initializes the component.

@@ -27,7 +27,7 @@ class Manager implements Component_Interface {
 	 * @since 1.0.0
 	 * @var string
 	 */
-	private static $slug_prefix;
+	private static string $slug_prefix;
 
 	/**
 	 * Always keep patterns from these categories.
@@ -41,7 +41,7 @@ class Manager implements Component_Interface {
 	 * @since 1.0.0
 	 * @var array
 	 */
-	private static $keep_categories = array(
+	private static array $keep_categories = array(
 		'site',
 		'template',
 	);

@@ -9,6 +9,8 @@
 
 namespace WebManDesign\Theme\Editor;
 
+use WP_Theme_JSON_Data;
+use WP_Theme_JSON_Data_Gutenberg;
 use WebManDesign\Theme\Component_Interface;
 
 // Exit if accessed directly.
@@ -46,11 +48,13 @@ class Child_Theme implements Component_Interface {
 	 *
 	 * @since 1.0.0
 	 *
-	 * @param WP_Theme_JSON_Data $theme_json
+	 * @param WP_Theme_JSON_Data|WP_Theme_JSON_Data_Gutenberg $theme_json
 	 *
-	 * @return WP_Theme_JSON_Data
+	 * @return WP_Theme_JSON_Data|WP_Theme_JSON_Data_Gutenberg
 	 */
-	public static function fix( $theme_json ) {
+	public static function fix(
+		WP_Theme_JSON_Data|WP_Theme_JSON_Data_Gutenberg $theme_json
+	): WP_Theme_JSON_Data|WP_Theme_JSON_Data_Gutenberg {
 
 		// Requirements check
 
