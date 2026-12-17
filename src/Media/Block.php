@@ -47,7 +47,7 @@ class Block implements Component_Interface {
 	} // /init
 
 	/**
-	 * Modifies block output: Adds HTML wrapper for `image-blur` Cover block style.
+	 * Modifies block output: Adds HTML wrapper for `media-blur` Cover block style.
 	 *
 	 * @since 1.0.0
 	 *
@@ -62,7 +62,7 @@ class Block implements Component_Interface {
 
 			if (
 				isset( $block['attrs']['className'] )
-				&& str_contains( $block['attrs']['className'], 'is-style-image-blur' )
+				&& str_contains( $block['attrs']['className'], 'is-style-media-blur' )
 			) {
 
 				$type = $block['attrs']['backgroundType'] ?? 'image';

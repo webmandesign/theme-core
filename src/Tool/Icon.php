@@ -68,11 +68,7 @@ class Icon {
 						$match[1] = 'core/' . strtolower( $match[1] );
 					}
 
-					$content = str_replace(
-						$match[0],
-						wp_get_icon( $match[1] ),
-						$content
-					);
+					$content = str_replace( $match[0], wp_get_icon( $match[1] ), $content );
 				}
 			}
 

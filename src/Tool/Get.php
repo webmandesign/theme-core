@@ -218,7 +218,7 @@ class Get {
 			) {
 				ob_start();
 				include $file;
-				$output = ob_get_clean();
+				$output = trim( ob_get_clean() );
 			}
 
 

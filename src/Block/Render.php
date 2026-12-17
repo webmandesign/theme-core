@@ -9,6 +9,7 @@
 
 namespace WebManDesign\Theme\Block;
 
+use WP_Block;
 use WP_HTML_Tag_Processor;
 use WebManDesign\Theme\{
 	Component_Interface,
@@ -46,7 +47,7 @@ class Render implements Component_Interface {
 				add_filter( 'render_block_core/navigation', __CLASS__ . '::_gap', $priority, 2 );
 				add_filter( 'render_block_core/tag-cloud',  __CLASS__ . '::_gap', $priority, 2 );
 
-				add_filter( 'render_block_core/button', __CLASS__ . '::button_permalink',  $priority, 2 );
+				add_filter( 'render_block_core/button', __CLASS__ . '::button_permalink',  $priority, 3 );
 				add_filter( 'render_block_core/button', __CLASS__ . '::button_parentlink', $priority, 2 );
 				add_filter( 'render_block_core/button', Icon::class . '::replace',         $priority    );
 
@@ -153,7 +154,11 @@ class Render implements Component_Interface {
 	 *
 	 * @return string
 	 */
-	public static function button_permalink( string $block_content, array $block ): string {
+	public static function button_permalink(
+		string   $block_content,
+		array    $block,
+		WP_Block $instance
+	): string {
 
 		// Variables
 
@@ -164,9 +169,15 @@ class Render implements Component_Interface {
 
 			if ( stripos( $block_content, $keyword ) ) {
 
+				if ( isset( $instance->context['termId'] ) ) {
+					$url = get_term_link( absint( $instance->context['termId'] ) );
+				} else {
+					$url = get_the_permalink( get_the_ID() );
+				}
+
 				$block_content = str_replace(
 					$keyword,
-					esc_url( get_the_permalink( get_the_ID() ) ),
+					esc_url( $url ),
 					$block_content
 				);
 			}

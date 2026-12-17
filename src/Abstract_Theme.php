@@ -13,7 +13,7 @@
  * @license   https://www.gnu.org/licenses/gpl-3.0-standalone.html GPL-3.0-or-later
  * @link      https://github.com/webmandesign/theme-core
  *
- * @version 0.0.3
+ * @version 0.0.4
  */
 
 namespace WebManDesign\Theme;
@@ -62,7 +62,9 @@ abstract class Abstract_Theme implements Component_Interface {
 
 			// Loading Theme Core components.
 			foreach ( self::get_core_components() as $init ) {
-				call_user_func( $init );
+				if ( is_callable( $init ) ) {
+					call_user_func( $init );
+				}
 			}
 
 	} // /load_core

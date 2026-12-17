@@ -1,0 +1,31 @@
+{
+	"name": "webmandesign/theme-core",
+	"description": "WebMan Design block Theme Core.",
+	"type": "library",
+	"license": "GPL-3.0-or-later",
+	"keywords": [
+		"wordpress",
+		"dependency-injection",
+		"library",
+		"framework"
+	],
+	"homepage": "https://github.com/webmandesign/theme-core",
+	"autoload": {
+		"psr-4": {
+			"WebManDesign\\Theme\\": "src/"
+		}
+	},
+	"require": {
+		"php": "^8.3"
+	},
+	"authors": [
+		{
+			"name": "WebMan Design, Oliver Juhas",
+			"homepage": "https://www.webmandesign.eu/"
+		}
+	],
+	"support": {
+		"issues": "https://github.com/webmandesign/theme-core/issues",
+		"source": "https://github.com/webmandesign/theme-core"
+	}
+}

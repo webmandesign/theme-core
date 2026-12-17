@@ -5,9 +5,9 @@ Provides set of helpful PHP functionality for WordPress block themes.
 
 ## How To
 
-1. Download the library into `includes/core/` folder in your theme root.
-2. Use [PSR-4 PHP autoloader](https://www.php-fig.org/psr/psr-4/) (via [Composer](https://getcomposer.org/doc/01-basic-usage.md#autoloading), for example) and map `WebManDesign\Theme` namespace to `includes/core/` folder.
-3. Make sure to extend the `Abstract_Theme` abstract component class in your theme: create a `includes/theme/Theme.php` file.
+1. Use [Composer VCS](https://getcomposer.org/doc/05-repositories.md#vcs) to install the package into your theme. It will be installed into `vendor/webmandesign/theme-core/` folder in your theme root.
+2. Use [PSR-4 PHP autoloader](https://www.php-fig.org/psr/psr-4/) to load the Theme Core code.
+3. Make sure to extend the `Abstract_Theme` abstract component class in your theme: create a `includes/Theme.php` file.
 4. Make sure to provide these methods in your class extension:
 	- `setup_core()` - sets up the Theme Core code; use `add_theme_support( 'WebManDesign/Theme_Core', array(...) );`,
 	- `load()` - loads your custom theme component classes.
@@ -16,14 +16,14 @@ Provides set of helpful PHP functionality for WordPress block themes.
 
 This is a minimal setup example, presuming:
 - your theme namespace is `My_Example_Theme`,
-- you've placed the Theme Core code into `includes/core/` folder,
+- the Theme Core is installed in `vendor/webmandesign/theme-core/` folder,
 - you are using the default Theme Core setup,
-- you are loading your theme components from `includes/theme/` folder,
+- you are loading your theme components from `includes/` folder,
 - you are using PSR-4 autoloader via Composer.
 
-`includes/theme/Theme.php` file content:
+`includes/Theme.php` file content:
 ```php
-<?php // includes/theme/Theme.php
+<?php // includes/Theme.php
 
 namespace My_Example_Theme;
 
@@ -40,7 +40,11 @@ class Theme extends Abstract_Theme {
 		) );
 
 		foreach ( $components as $component ) {
-			call_user_func( __NAMESPACE__ . "\\{$component}\\Component::init" );
+			$callable_init = __NAMESPACE__ . "\\{$component}\\Component::init";
+
+			if ( is_callable( $callable_init ) ) {
+				call_user_func( $callable_init );
+			}
 		}
 	}
 }

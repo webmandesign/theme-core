@@ -87,8 +87,12 @@ class Support {
 			$template = get_template();
 			$defaults = array(
 
+				/*
+				 * Options related to asset files.
+				 */
 				'assets' => array(
 
+					// CSS file names.
 					'css' => array(
 						'blocks'          => 'blocks.css',
 						'blocks-editor'   => 'blocks-editor.css',
@@ -97,13 +101,16 @@ class Support {
 						'welcome'         => 'welcome.css',
 					),
 
+					// Enable editor stylesheets versioning?
 					'editor_versioning' => true,
 
+					// File extensions.
 					'extension' => array(
 						'image' => '.webp',
 						'video' => '.mp4',
 					),
 
+					// JavaScript file names.
 					'js' => array(
 						'block-mods'       => 'block-mods.min.js',
 						'block-variations' => 'block-variations.min.js',
@@ -111,41 +118,79 @@ class Support {
 					),
 				),
 
+				/*
+				 * Supported block bindings.
+				 */
 				'block_bindings' => array(
 					'site-title',
 				),
 
+				/*
+				 * Block editor settings array passed into
+				 * `block_editor_settings_all` filter hook.
+				 *
+				 * @link https://developer.wordpress.org/reference/hooks/block_editor_settings_all/
+				 */
 				'block_editor_settings' => array(
 					'disableContentOnlyForTemplateParts' => true,
 					'imageDefaultSize'                   => 'full',
 				),
 
+				/*
+				 * Block modifications to load.
+				 */
 				'block_mods' => array(
 					'Buttons',
 					'Settings',
 					'Variations',
 				),
 
+				/*
+				 * Supported page templates:
+				 * - custom-with-sidebar
+				 */
 				'page_templates' => array(),
 
+				/*
+				 * Paths setup.
+				 */
 				'path' => array(
+
 					'assets'    => 'assets/',
-					'core'      => 'includes/core/',
-					'core_svg'  => 'includes/core/.svg/',
 					'css'       => 'assets/css/',
 					'css_block' => 'assets/css/block/',
 					'js'        => 'assets/js/dist/',
+
+					'core'     => 'vendor/webmandesign/theme-core/',
+					'core_svg' => 'vendor/webmandesign/theme-core/.svg/',
 				),
 
+				/*
+				 * Priority used for hooking block render
+				 * methods onto `render_block_*` hooks.
+				 *
+				 * @link https://developer.wordpress.org/reference/hooks/render_block_this-name/
+				 */
 				'priority_render' => 15,
 
+				/*
+				 * Unlink logo on front page?
+				 *
+				 * @link https://developer.wordpress.org/themes/classic-themes/functionality/custom-logo/
+				 */
 				'unlink-homepage-logo' => true,
 
+				/*
+				 * Custom theme update functionality setup.
+				 */
 				'update' => array(
 					'notification' => false,
 					'version_url'  => 'https://raw.githubusercontent.com/webmandesign/updates/master/themes/versions.json',
 				),
 
+				/*
+				 * Enqueue JavaScript for watching page scroll?
+				 */
 				'watch-scroll' => false,
 			);
 
