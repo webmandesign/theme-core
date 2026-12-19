@@ -40,11 +40,11 @@ class Component implements Component_Interface {
 	 * @since 1.0.0
 	 *
 	 * @param string       $output
-	 * @param array|string $args
+	 * @param string|array $args   See `wp_list_categories` and `wp_tag_cloud` hooks for array structure.
 	 *
 	 * @return string
 	 */
-	public static function posts_count_badge( string $output, $args ): string {
+	public static function posts_count_badge( string $output, string|array $args ): string {
 
 		// Processing
 

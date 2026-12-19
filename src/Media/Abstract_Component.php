@@ -33,7 +33,7 @@ abstract class Abstract_Component implements Component_Interface {
 
 			// Filters
 
-				add_filter( 'webmandesign/theme/media/sizes', static::class . '::set_sizes', 0 );
+				add_filter( 'webmandesign/theme/hook/media/sizes', static::class . '::set_sizes', 0 );
 
 	} // /init
 

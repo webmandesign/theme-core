@@ -37,9 +37,9 @@ class Text {
 			 *
 			 * @since 1.0.0
 			 *
-			 * @param array $texts
+			 * @param array $texts Array of key and text pairings.
 			 */
-			$texts = (array) apply_filters( 'webmandesign/theme/demo/texts', array(
+			$texts = (array) apply_filters( 'webmandesign/theme/hook/demo/texts', array(
 				's'  => 'Quam primis hendrerit',
 				'm'  => 'Dolor convallis odio at vivamus',
 				'l'  => 'Lorem natoque risus sapien lobortis tristique',
@@ -88,7 +88,21 @@ class Text {
 	 *
 	 * @since 1.0.0
 	 *
-	 * @param int|string|array $args
+	 * @param int|string|array $args {
+	 *     Multiple possible value types:
+	 *     - (int) 5                   => Displays the specified number of sentences.
+	 *     - (string) '30'             => Displays string of max number of characters.
+	 *                                    (The number in string sets the string length.)
+	 *     - (string) 'people/name'    => Displays specific text.
+	 *     - (string) 'get=5&suffix=?' => Such string will be parsed into an array or args.
+	 *     - (array)                   => Displays any of the above and sets additional args.
+	 *
+	 *     @type int|string|array $get     (int) and (string) value set the display as above.
+	 *                                     (array) value displays specified set of texts.
+	 *     @type string           $suffix  Optional string suffix. (Such as `?!.`.)
+	 *     @type string           $context Optional context for filtering.
+	 *     @type bool             $echo    Whether to echo or return the output.
+	 * }
 	 *
 	 * @return void
 	 */
@@ -173,6 +187,15 @@ class Text {
 				$output = array( self::get( $args['get'] ) . (string) $args['suffix'] );
 			}
 
+			if (
+				is_string( $args['context'] )
+				&& ! empty( $args['context'] )
+			) {
+				$context = '/' . (string) $args['context'];
+			} else {
+				$context = '';
+			}
+
 			/**
 			 * Filters array of demo text by context.
 			 *
@@ -181,7 +204,7 @@ class Text {
 			 * @param array $output
 			 * @param array $args
 			 */
-			$output = (array) apply_filters( 'webmandesign/theme/demo/text', $output, $args );
+			$output = (array) apply_filters( 'webmandesign/theme/hook/demo/text' . $context, $output, $args );
 
 
 		// Output

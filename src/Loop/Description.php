@@ -111,6 +111,10 @@ class Description implements Component_Interface {
 				'has-archive-description--' . get_post_type(),
 			);
 
+			/*
+			 * The code bellow is copied from `render_block_core_term_description()`,
+			 * so the output HTML is the same as core Term Description block.
+			 */
 			if ( isset( $attributes['textAlign'] ) ) {
 				$classes[] = 'has-text-align-' . $attributes['textAlign'];
 			}

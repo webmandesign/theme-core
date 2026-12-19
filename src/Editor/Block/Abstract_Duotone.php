@@ -48,7 +48,7 @@ abstract class Abstract_Duotone extends Abstract_JSON_Settings_Color {
 	 *
 	 * @since 1.0.0
 	 *
-	 * @param array $scoped_data
+	 * @param array $scoped_data List of specific/scoped theme JSON data from `settings.color.SCOPE`.
 	 *
 	 * @return array
 	 */
@@ -118,10 +118,10 @@ abstract class Abstract_Duotone extends Abstract_JSON_Settings_Color {
 			 *
 			 * @since 1.0.0
 			 *
-			 * @param array $replacements
+			 * @param array $replacements Array of string to replace and replacement string pairings.
 			 */
 			return (array) apply_filters(
-				'webmandesign/theme/duotone/replace',
+				'webmandesign/theme/hook/duotone/replace',
 				array_merge(
 					// Only HEX color values are allowed!
 					array_filter(

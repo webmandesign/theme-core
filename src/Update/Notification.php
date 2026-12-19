@@ -35,7 +35,7 @@ class Notification implements Component_Interface {
 	 * @since 1.0.0
 	 * @var int
 	 */
-	private static int $transient_cache_ttl = 3 * DAY_IN_SECONDS;
+	private const TTL = 3 * DAY_IN_SECONDS;
 
 	/**
 	 * Soft cached retrieved remote data.
@@ -163,7 +163,7 @@ class Notification implements Component_Interface {
 			if ( empty( $data ) ) {
 
 				// This can be overridden with remote data.
-				$ttl = self::$transient_cache_ttl;
+				$ttl = self::TTL;
 
 				// Make sure to call remote server just once.
 				if ( null === self::$remote_data ) {

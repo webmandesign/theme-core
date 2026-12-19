@@ -51,7 +51,7 @@ class Component implements Component_Interface {
 		// Output
 
 			if ( empty( $title ) ) {
-				return esc_html_x( 'Untitled', 'Added to posts and pages that are missing titles.', 'theme-core-textdomain' );
+				return esc_html_x( 'Untitled', 'Added to posts and pages that are missing titles.', 'webmandesign-theme-textdomain' );
 			} else {
 				return $title;
 			}

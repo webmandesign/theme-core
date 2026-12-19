@@ -196,7 +196,7 @@ abstract class Abstract_JSON_Settings_Color implements Component_Interface {
 	 *
 	 * @since 1.0.0
 	 *
-	 * @param array $scoped_data
+	 * @param array $scoped_data List of specific/scoped theme JSON data from `settings.color.SCOPE`.
 	 *
 	 * @return array
 	 */

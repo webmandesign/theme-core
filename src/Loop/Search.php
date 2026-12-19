@@ -51,7 +51,7 @@ class Search implements Component_Interface {
 	 *
 	 * @since 1.0.0
 	 *
-	 * @param array $template_types
+	 * @param array $template_types See `default_template_types` hook for array structure.
 	 *
 	 * @return array
 	 */
@@ -60,8 +60,8 @@ class Search implements Component_Interface {
 		// Processing
 
 			$template_types['search-post-type'] = array(
-				'title'       => esc_html_x( 'Search Post Type', 'Template name', 'theme-core-textdomain' ),
-				'description' => esc_html__( 'Displays search results for a specific post type search.', 'theme-core-textdomain' ),
+				'title'       => esc_html_x( 'Search Post Type', 'Template name', 'webmandesign-theme-textdomain' ),
+				'description' => esc_html__( 'Displays search results for a specific post type search.', 'webmandesign-theme-textdomain' ),
 			);
 
 
@@ -95,7 +95,7 @@ class Search implements Component_Interface {
 			 * @param string $post_type
 			 */
 			$condition = (bool) apply_filters(
-				'webmandesign/theme/search_template_hierarchy/condition',
+				'webmandesign/theme/hook/search_template_hierarchy/condition',
 				! empty( $post_type ) && 'any' !== $post_type,
 				$post_type
 			);

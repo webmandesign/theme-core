@@ -48,7 +48,7 @@ class Classic implements Component_Interface {
 	 *
 	 * @since 1.0.0
 	 *
-	 * @param array $buttons
+	 * @param array $buttons List of button keys.
 	 *
 	 * @return array
 	 */
@@ -71,6 +71,7 @@ class Classic implements Component_Interface {
 	 * @since 1.0.0
 	 *
 	 * @param array $mce_init TinyMCE settings.
+	 *                        See `tiny_mce_before_init` hook info about array structure.
 	 *
 	 * @return array
 	 */
@@ -82,23 +83,23 @@ class Classic implements Component_Interface {
 			$mce_init['style_formats']       = wp_json_encode( array(
 
 				array(
-					'title' => esc_html_x( 'Theme', 'Editor format styles section title.', 'theme-core-textdomain' ),
+					'title' => esc_html_x( 'Theme', 'Editor format styles section title.', 'webmandesign-theme-textdomain' ),
 					'items' => array(
 
 						array(
-							'title'    => esc_html__( '(L) Large font size', 'theme-core-textdomain' ),
+							'title'    => esc_html__( '(L) Large font size', 'webmandesign-theme-textdomain' ),
 							'selector' => 'p,h2,h3,h4',
 							'classes'  => 'has-l-font-size',
 						),
 
 						array(
-							'title'    => esc_html__( '(XL) Extra large font size', 'theme-core-textdomain' ),
+							'title'    => esc_html__( '(XL) Extra large font size', 'webmandesign-theme-textdomain' ),
 							'selector' => 'p,h2,h3,h4',
 							'classes'  => 'has-xl-font-size',
 						),
 
 						array(
-							'title'    => esc_html__( 'UPPERCASE', 'theme-core-textdomain' ),
+							'title'    => esc_html__( 'UPPERCASE', 'webmandesign-theme-textdomain' ),
 							'selector' => 'p,h2,h3,h4',
 							'styles'   => array(
 								'text-transform' => 'uppercase',
@@ -106,7 +107,7 @@ class Classic implements Component_Interface {
 						),
 
 						array(
-							'title'   => esc_html__( 'Paragraph with [D]ropcap', 'theme-core-textdomain' ),
+							'title'   => esc_html__( 'Paragraph with [D]ropcap', 'webmandesign-theme-textdomain' ),
 							'block'   => 'p',
 							'classes' => 'has-drop-cap',
 						),
@@ -127,6 +128,7 @@ class Classic implements Component_Interface {
 	 * @since 1.0.0
 	 *
 	 * @param array $mce_init TinyMCE settings.
+	 *                        See `tiny_mce_before_init` hook info about array structure.
 	 *
 	 * @return array
 	 */

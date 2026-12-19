@@ -33,7 +33,7 @@ abstract class Abstract_Component implements Component_Interface {
 
 			// Filters
 
-				add_filter( 'webmandesign/theme/demo/texts', static::class . '::set_texts', 0 );
+				add_filter( 'webmandesign/theme/hook/demo/texts', static::class . '::set_texts', 0 );
 
 	} // /init
 

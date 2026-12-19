@@ -66,8 +66,8 @@ class Page implements Component_Interface {
 		// Processing
 
 			add_theme_page(
-				esc_html__( 'Welcome', 'theme-core-textdomain' ),
-				$icon . ' ' .esc_html__( 'Welcome', 'theme-core-textdomain' ),
+				esc_html__( 'Welcome', 'webmandesign-theme-textdomain' ),
+				$icon . ' ' .esc_html__( 'Welcome', 'webmandesign-theme-textdomain' ),
 				'edit_theme_options',
 				self::get_slug(),
 				__CLASS__ . '::render'
@@ -99,7 +99,7 @@ class Page implements Component_Interface {
 				 *
 				 * @since 1.0.0
 				 */
-				do_action( 'webmandesign/theme/welcome/render/top' );
+				do_action( 'webmandesign/theme/hook/welcome/render/top' );
 
 				foreach ( self::get_sections() as $slug => $label ) {
 					get_template_part( 'parts/admin/welcome', $slug );
@@ -112,7 +112,7 @@ class Page implements Component_Interface {
 				 *
 				 * @since 1.0.0
 				 */
-				do_action( 'webmandesign/theme/welcome/render/bottom' );
+				do_action( 'webmandesign/theme/hook/welcome/render/bottom' );
 
 				?>
 
@@ -136,21 +136,23 @@ class Page implements Component_Interface {
 			/**
 			 * Filters "Welcome" screen sections setup array.
 			 *
-			 * Pairs of section slug/ID and on-page navigation label.
-			 * Setting `false` as navigation label will remove the section from on-page navigation.
-			 *
 			 * @example
-			 *   array(
-			 *     'header' => false,
-			 *     'guide'  => _e( 'Quickstart', 'textdomain' ),
-			 *     'footer' => false,
-			 *   )
+			 *     array(
+			 *         'header' => false,
+			 *         'guide'  => __( 'Quickstart' ),
+			 *         'footer' => false,
+			 *     )
 			 *
 			 * @since 1.0.0
 			 *
-			 * @param array $sections
+			 * @param array $sections {
+			 *     Array of section slug/ID and on-page navigation label pairings.
+			 *
+			 *     @type bool|string $slug Sets label text.
+			 *                             `false` value removes the section from on-page navigation.
+			 * }
 			 */
-			return (array) apply_filters( 'webmandesign/theme/welcome/sections', array() );
+			return (array) apply_filters( 'webmandesign/theme/hook/welcome/sections', array() );
 
 	} // /get_sections
 

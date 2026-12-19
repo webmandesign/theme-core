@@ -82,8 +82,8 @@ class Cache implements Component_Interface {
 	 *
 	 * @since 1.0.0
 	 *
-	 * @param array  $data
 	 * @param string $scope
+	 * @param array  $data  Array of theme JSON data to cache.
 	 *
 	 * @return void
 	 */

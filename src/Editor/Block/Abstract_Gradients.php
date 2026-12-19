@@ -43,8 +43,8 @@ abstract class Abstract_Gradients extends Abstract_JSON_Settings_Color {
 
 			// Filters
 
-				add_filter( 'webmandesign/theme/gradients/types', static::class . '::set_types', 0 );
-				add_filter( 'webmandesign/theme/gradients/args',  static::class . '::set_args',  0 );
+				add_filter( 'webmandesign/theme/hook/gradients/args',     static::class . '::set_args', 0 );
+				add_filter( 'webmandesign/theme/hook/gradients/generate', static::class . '::set_generate',  0 );
 
 	} // /init
 
@@ -68,7 +68,7 @@ abstract class Abstract_Gradients extends Abstract_JSON_Settings_Color {
 	 *
 	 * @since 1.0.0
 	 *
-	 * @param array $scoped_data
+	 * @param array $scoped_data List of specific/scoped theme JSON data from `settings.color.SCOPE`.
 	 *
 	 * @return array
 	 */
@@ -76,15 +76,15 @@ abstract class Abstract_Gradients extends Abstract_JSON_Settings_Color {
 
 		// Variables
 
-			$gradient_types = static::get_types();
-			$gradient_args  = static::get_args();
+			$gradient_args     = static::get_args();
+			$gradient_generate = static::get_generate();
 
 
 		// Requirements check
 
 			if (
-				empty( $gradient_types )
-				|| empty( $gradient_args )
+				empty( $gradient_args )
+				|| empty( $gradient_generate )
 			) {
 				return $scoped_data;
 			}
@@ -92,45 +92,50 @@ abstract class Abstract_Gradients extends Abstract_JSON_Settings_Color {
 
 		// Processing
 
-			$gradients      = array();
-			$color_groups   = static::get_color_groups();
-			$gradient_types = array_combine(
-				array_column( $gradient_types, 'slug' ),
-				$gradient_types
+			$color_groups  = static::get_color_groups();
+			$gradients     = array();
+			$gradient_args = array_combine(
+				array_column( $gradient_args, 'slug' ),
+				$gradient_args
 			);
 
-			foreach ( static::$color_palette as $slug => $value ) {
+			foreach ( static::$color_palette as $color_slug => $color_value ) {
 
-				// What gradient types should be generated for this color.
-				$types = array();
+				// What gradients should be generated for this color.
+				$generate = array();
 				foreach ( $color_groups as $group => $conditional_callable ) {
 
 					if (
-						array_key_exists( $group, $gradient_args )
+						array_key_exists( $group, $gradient_generate )
 						&& is_callable( $conditional_callable )
-						&& call_user_func( $conditional_callable, $slug, $value )
+						&& call_user_func( $conditional_callable, $color_slug, $color_value )
 					) {
 
-						$add_to_types = (array) $gradient_args[ $group ];
-						ksort( $add_to_types );
-						$types = array_merge( $types, $add_to_types );
+						$add_to_generate = (array) $gradient_generate[ $group ];
+						ksort( $add_to_generate );
+						$generate = array_merge( $generate, $add_to_generate );
 					}
 				}
 
-				// Add gradient types for this color.
-				foreach ( $types as $type ) {
+				/*
+				 * Add gradient generate for this color.
+				 * (The `$gradient_args` below is processed already (see above)
+				 * and array keys were replaced with gradient slugs. So, it is
+				 * not the same as `static::get_args()` output.)
+				 */
+				foreach ( $generate as $gradient_slug ) {
 					$gradients[] = array(
 
 						'name' => str_replace(
 							'%s',
-							( static::$color_names[ $slug ] ?? '—' ),
-							$gradient_types[ $type ]['name']
+							( static::$color_names[ $color_slug ] ?? '—' ),
+							$gradient_args[ $gradient_slug ]['name']
 						),
 
 						'slug' => str_replace(
 							'COLORSLUG',
-							$slug,
-							$type
+							$color_slug,
+							$gradient_slug
 						),
 
 						'gradient' => str_replace(
@@ -139,10 +144,10 @@ abstract class Abstract_Gradients extends Abstract_JSON_Settings_Color {
 								'COLORVALUE',
 							),
 							array(
-								$slug,
-								$value
+								$color_slug,
+								$color_value
 							),
-							$gradient_types[ $type ]['gradient']
+							$gradient_args[ $gradient_slug ]['gradient']
 						),
 					);
 				}
@@ -179,7 +184,7 @@ abstract class Abstract_Gradients extends Abstract_JSON_Settings_Color {
 	} // /get_modified
 
 	/**
-	 * Returns setup array for different gradient types.
+	 * Returns setup array for different gradients.
 	 *
 	 * Placeholders to be replaced:
 	 * - %s         => replaced with the actual color name (in name field only),
@@ -190,53 +195,69 @@ abstract class Abstract_Gradients extends Abstract_JSON_Settings_Color {
 	 *
 	 * @return array
 	 */
-	public static function get_types(): array {
-
-		// Output
-
-			/**
-			 * Filters gradient types array.
-			 *
-			 * @since 1.0.0
-			 *
-			 * @param array $gradient_types
-			 */
-			return (array) apply_filters( 'webmandesign/theme/gradients/types', array() );
-
-	} // /get_types
-
-	/**
-	 * Returns setup array for generating automatic gradients.
-	 *
-	 * @see `webmandesign/theme/gradients/args/groups` filter above for available color groups
-	 *
-	 * @since 1.0.0
-	 *
-	 * @return array
-	 */
 	public static function get_args(): array {
 
 		// Output
 
 			/**
-			 * Filters setup array for generating automatic gradients.
+			 * Filters gradient setup args array.
 			 *
 			 * @since 1.0.0
 			 *
-			 * @param array $gradient_args
+			 * @param array $gradient_args {
+			 *     Array keys are set to provide easier way of overriding and/or sorting.
+			 *
+			 *     @type array $gradient_args {
+			 *         @type string $name     Gradient name.
+			 *                                `%s` will be replaced with translated color name.
+			 *         @type string $slug     Gradient slug.
+			 *                                `COLORSLUG` will be replaced with actual color slug.
+			 *         @type string $gradient CSS gradient.
+			 *                                `COLORSLUG` will be replaced with actual color slug.
+			 *                                `COLORVALUE` will be replaced with actual color value.
+			 *     }
+			 * }
 			 */
-			return (array) apply_filters( 'webmandesign/theme/gradients/args', array() );
+			return (array) apply_filters( 'webmandesign/theme/hook/gradients/args', array() );
 
 	} // /get_args
 
 	/**
-	 * Returns default array for gradient types setup.
+	 * Returns setup array for generating automatic gradients.
+	 *
+	 * @see `webmandesign/theme/gradients/generate/groups` filter above for available color groups
 	 *
 	 * @since 1.0.0
 	 *
 	 * @return array
 	 */
-	public static function get_types_default(): array {
+	public static function get_generate(): array {
+
+		// Output
+
+			/**
+			 * Filters setup array for generating automatic gradients for specific color group.
+			 *
+			 * @since 1.0.0
+			 *
+			 * @param array $gradient_generate {
+			 *     Array keys can be any of [ALL|SOLID|ACCENT] color group.
+			 *
+			 *     @type array $group Array of key and gradient slug pairings.
+			 * }
+			 */
+			return (array) apply_filters( 'webmandesign/theme/hook/gradients/generate', array() );
+
+	} // /get_generate
+
+	/**
+	 * Returns default array of gradient setup args.
+	 *
+	 * @since 1.0.0
+	 *
+	 * @return array
+	 */
+	public static function get_args_default(): array {
 
 		// Output
 
@@ -244,7 +265,7 @@ abstract class Abstract_Gradients extends Abstract_JSON_Settings_Color {
 
 				'grad-10-10' => array(
 					/* translators: %s: Placeholder for color name. */
-					'name'     => esc_html__( '%s: Color cut, horizontally', 'theme-core-textdomain' ),
+					'name'     => esc_html__( '%s: Color cut, horizontally', 'webmandesign-theme-textdomain' ),
 					'slug'     => 'COLORSLUG-cut-h',
 					'gradient' => 'linear-gradient('
 						. 'to right,'
@@ -254,7 +275,7 @@ abstract class Abstract_Gradients extends Abstract_JSON_Settings_Color {
 				),
 				'grad-10-20' => array(
 					/* translators: %s: Placeholder for color name. */
-					'name'     => esc_html__( '%s: Cut to color, horizontally', 'theme-core-textdomain' ),
+					'name'     => esc_html__( '%s: Cut to color, horizontally', 'webmandesign-theme-textdomain' ),
 					'slug'     => 'cut-COLORSLUG-h',
 					'gradient' => 'linear-gradient('
 						. 'to left,'
@@ -265,7 +286,7 @@ abstract class Abstract_Gradients extends Abstract_JSON_Settings_Color {
 
 				'grad-20-10' => array(
 					/* translators: %s: Placeholder for color name. */
-					'name'     => esc_html__( '%s: Color cut, vertically', 'theme-core-textdomain' ),
+					'name'     => esc_html__( '%s: Color cut, vertically', 'webmandesign-theme-textdomain' ),
 					'slug'     => 'COLORSLUG-cut-v',
 					'gradient' => 'linear-gradient('
 						. 'to bottom,'
@@ -275,7 +296,7 @@ abstract class Abstract_Gradients extends Abstract_JSON_Settings_Color {
 				),
 				'grad-20-20' => array(
 					/* translators: %s: Placeholder for color name. */
-					'name'     => esc_html__( '%s: Cut to color, vertically', 'theme-core-textdomain' ),
+					'name'     => esc_html__( '%s: Cut to color, vertically', 'webmandesign-theme-textdomain' ),
 					'slug'     => 'cut-COLORSLUG-v',
 					'gradient' => 'linear-gradient('
 						. 'to top,'
@@ -286,7 +307,7 @@ abstract class Abstract_Gradients extends Abstract_JSON_Settings_Color {
 
 				'grad-30-10' => array(
 					/* translators: %s: Placeholder for color name. */
-					'name'     => esc_html__( '%s: Color fade, vertically', 'theme-core-textdomain' ),
+					'name'     => esc_html__( '%s: Color fade, vertically', 'webmandesign-theme-textdomain' ),
 					'slug'     => 'COLORSLUG-fade-v',
 					'gradient' => 'linear-gradient('
 						. 'to bottom,'
@@ -296,7 +317,7 @@ abstract class Abstract_Gradients extends Abstract_JSON_Settings_Color {
 				),
 				'grad-30-20' => array(
 					/* translators: %s: Placeholder for color name. */
-					'name'     => esc_html__( '%s: Fade to color, vertically', 'theme-core-textdomain' ),
+					'name'     => esc_html__( '%s: Fade to color, vertically', 'webmandesign-theme-textdomain' ),
 					'slug'     => 'fade-COLORSLUG-v',
 					'gradient' => 'linear-gradient('
 						. 'to top,'
@@ -306,7 +327,7 @@ abstract class Abstract_Gradients extends Abstract_JSON_Settings_Color {
 				),
 			);
 
-	} // /get_types_default
+	} // /get_args_default
 
 	/**
 	 * Returns default array for generating automatic gradients (based on color group).
@@ -317,7 +338,7 @@ abstract class Abstract_Gradients extends Abstract_JSON_Settings_Color {
 	 *
 	 * @return array
 	 */
-	public static function get_args_default(): array {
+	public static function get_generate_default(): array {
 
 		// Output
 
@@ -336,7 +357,7 @@ abstract class Abstract_Gradients extends Abstract_JSON_Settings_Color {
 				),
 			);
 
-	} // /get_args_default
+	} // /get_generate_default
 
 	/**
 	 * Returns array of available color group names and conditional callback pairs.
@@ -357,16 +378,21 @@ abstract class Abstract_Gradients extends Abstract_JSON_Settings_Color {
 			/**
 			 * Filters array of available color group names and conditional callback pairs.
 			 *
-			 * Allowed color scopes (of theme palette colors):
-			 * - ALL    => affects all colors,
-			 * - SOLID  => affects all non-RGBA colors,
-			 * - ACCENT => affects accent colors only.
-			 *
 			 * @since 1.0.0
 			 *
-			 * @param array $color_groups
+			 * @param array $color_groups {
+			 *     Array of color group name and callable function pairings.
+			 *     Default color group names are:
+			 *     - ALL    => affects all colors,
+			 *     - SOLID  => affects all non-RGBA colors,
+			 *     - ACCENT => affects accent colors only.
+			 *
+			 *     @type callable $color_group Callable function for determining whether the color
+			 *                                 belongs to group. Color slug and value are passed
+			 *                                 as function attributes.
+			 * }
 			 */
-			return (array) apply_filters( 'webmandesign/theme/gradients/color_groups', array(
+			return (array) apply_filters( 'webmandesign/theme/hook/gradients/color_groups', array(
 				// 'group_name' => 'conditional_callable',
 
 				'ALL' => '__return_true',
@@ -391,13 +417,13 @@ abstract class Abstract_Gradients extends Abstract_JSON_Settings_Color {
 	} // /get_color_groups
 
 	/**
-	 * Sets setup array for different gradient types.
+	 * Sets setup array for different gradients.
 	 *
 	 * @since 1.0.0
 	 *
 	 * @return array
 	 */
-	abstract public static function set_types(): array;
+	abstract public static function set_args(): array;
 
 	/**
 	 * Sets setup array for generating automatic gradients.
@@ -406,6 +432,6 @@ abstract class Abstract_Gradients extends Abstract_JSON_Settings_Color {
 	 *
 	 * @return array
 	 */
-	abstract public static function set_args(): array;
+	abstract public static function set_generate(): array;
 
 }

@@ -31,7 +31,7 @@ class Child_Theme implements Component_Interface {
 
 				/*
 				 * We have to use `wp_theme_json_data_theme` hook here due to WordPress issue.
-				 * @link @link  https://github.com/WordPress/gutenberg/issues/56920
+				 * @link https://github.com/WordPress/gutenberg/issues/56920
 				 */
 				add_filter( 'wp_theme_json_data_theme', __CLASS__ . '::fix', 0 );
 

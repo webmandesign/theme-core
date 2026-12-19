@@ -168,7 +168,7 @@ class Component implements Component_Interface {
 	 *
 	 * @since 1.0.0
 	 *
-	 * @param array $settings
+	 * @param array $settings See `block_editor_settings_all` hook for array structure.
 	 *
 	 * @return array
 	 */

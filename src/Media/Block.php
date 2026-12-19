@@ -188,7 +188,7 @@ class Block implements Component_Interface {
 					 * @param string $taxonomy
 					 */
 					$meta_key = (string) apply_filters(
-						'webmandesign/theme/taxonomy/meta/thumbnail',
+						'webmandesign/theme/hook/taxonomy/meta/thumbnail',
 						'thumbnail',
 						(string) $instance?->context['taxonomy']
 					);
@@ -198,13 +198,13 @@ class Block implements Component_Interface {
 					 *
 					 * @since 1.0.0
 					 *
-					 * @param bool|int|string|array $thumb
-					 * @param string                $term_id
-					 * @param string                $taxonomy
-					 * @param string                $meta_key
+					 * @param bool|int|string|array $thumb    The value type depends on what taxonomy term meta field returns.
+					 * @param string                $term_id  Taxonomy term ID.
+					 * @param string                $taxonomy Taxonomy being queried.
+					 * @param string                $meta_key Taxonomy term meta field key/name.
 					 */
 					$thumb = apply_filters(
-						'webmandesign/theme/block/cover/image/taxonomy',
+						'webmandesign/theme/hook/block/cover/image/taxonomy',
 						get_term_meta( $term->term_id, $meta_key, true ),
 						(string) $instance?->context['termId'],
 						(string) $instance?->context['taxonomy'],

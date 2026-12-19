@@ -13,7 +13,7 @@
  * @license   https://www.gnu.org/licenses/gpl-3.0-standalone.html GPL-3.0-or-later
  * @link      https://github.com/webmandesign/theme-core
  *
- * @version 0.0.4
+ * @version 0.0.5
  */
 
 namespace WebManDesign\Theme;

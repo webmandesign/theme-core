@@ -68,31 +68,36 @@ class Page_Template implements Component_Interface {
 			$data = $theme_json->get_data();
 
 
+		// Requirements check
+
+			if ( empty( $data['customTemplates'] ) ) {
+				return $theme_json;
+			}
+
+
 		// Processing
 
-			if ( ! empty( $data['customTemplates'] ) ) {
-				$data['customTemplates'] = array_map(
-					function( array $custom_template ): array {
+			$data['customTemplates'] = array_map(
+				function( array $custom_template ): array {
 
-						if (
-							! empty( $custom_template['postTypes'] )
-							&& 'public-post-types' === $custom_template['postTypes'][0]
-						) {
+					if (
+						! empty( $custom_template['postTypes'] )
+						&& 'public-post-types' === $custom_template['postTypes'][0]
+					) {
 
-							// If using magic value ("public-post-types"), assign to every public post type.
-							$custom_template['postTypes'] = get_post_types( array( 'public' => true ) );
+						// If using magic value ("public-post-types"), assign to every public post type.
+						$custom_template['postTypes'] = get_post_types( array( 'public' => true ) );
 
-							// Except maybe `attachment` post type.
-							unset( $custom_template['postTypes']['attachment'] );
+						// Except maybe `attachment` post type.
+						unset( $custom_template['postTypes']['attachment'] );
 
-							$custom_template['postTypes'] = array_values( $custom_template['postTypes'] );
-						}
+						$custom_template['postTypes'] = array_values( $custom_template['postTypes'] );
+					}
 
-						return $custom_template;
-					},
-					$data['customTemplates']
-				);
-			}
+					return $custom_template;
+				},
+				$data['customTemplates']
+			);
 
 			$data = array(
 				'version'         => $data['version'],
@@ -113,7 +118,7 @@ class Page_Template implements Component_Interface {
 	 *
 	 * @since 1.0.0
 	 *
-	 * @param array $settings
+	 * @param array $settings See `block_editor_settings_all` hook for array structure.
 	 *
 	 * @return array
 	 */

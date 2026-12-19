@@ -42,7 +42,7 @@ class Factory {
 			 * @param string $css     CSS code.
 			 * @param string $context Optional context.
 			 */
-			return (string) apply_filters( 'webmandesign/theme/esc_css', (string) $css, (string) $context );
+			return (string) apply_filters( 'webmandesign/theme/hook/esc_css', (string) $css, (string) $context );
 
 	} // /esc_css
 
@@ -64,7 +64,7 @@ class Factory {
 			 *
 			 * @param bool $disabled By default, returns false.
 			 */
-			return (bool) apply_filters( 'webmandesign/theme/is_js_disabled', false );
+			return (bool) apply_filters( 'webmandesign/theme/hook/is_js_disabled', false );
 
 	} // /is_js_disabled
 
@@ -92,7 +92,7 @@ class Factory {
 	 *
 	 * @since 1.0.0
 	 *
-	 * @param array $args
+	 * @param array $args Array documented at `WebManDesign\Theme\Assets\Factory\Args::set()` method DocBlock.
 	 *
 	 * @return void
 	 */
@@ -109,7 +109,7 @@ class Factory {
 	 *
 	 * @since 1.0.0
 	 *
-	 * @param array $args
+	 * @param array $args Array documented at `WebManDesign\Theme\Assets\Factory\Args::set()` method DocBlock.
 	 *
 	 * @return void
 	 */
@@ -126,7 +126,7 @@ class Factory {
 	 *
 	 * @since 1.0.0
 	 *
-	 * @param array $args
+	 * @param array $args Array documented at `WebManDesign\Theme\Assets\Factory\Args::set()` method DocBlock.
 	 *
 	 * @return void
 	 */
@@ -143,7 +143,7 @@ class Factory {
 	 *
 	 * @since 1.0.0
 	 *
-	 * @param array $args
+	 * @param array $args Array documented at `WebManDesign\Theme\Assets\Factory\Args::set()` method DocBlock.
 	 *
 	 * @return void
 	 */

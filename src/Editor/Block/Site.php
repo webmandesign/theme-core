@@ -56,22 +56,22 @@ class Site implements Component_Interface {
 			$items  = array(
 
 				'navigation' => array(
-					'label' => Get::SVG( 'wp-navigation' ) . ' ' . __( 'Navigation', 'theme-core-textdomain' ),
+					'label' => Get::SVG( 'wp-navigation' ) . ' ' . __( 'Navigation', 'webmandesign-theme-textdomain' ),
 					'url'   => admin_url( 'site-editor.php?path=/navigation' ),
 				),
 
 				'template_parts' => array(
-					'label' => Get::SVG( 'wp-template-parts' ) . ' ' . _x( 'Parts', 'Template Parts', 'theme-core-textdomain' ),
+					'label' => Get::SVG( 'wp-template-parts' ) . ' ' . _x( 'Parts', 'Template Parts', 'webmandesign-theme-textdomain' ),
 					'url'   => admin_url( 'site-editor.php?postType=wp_template_part' ),
 				),
 
 				'templates' => array(
-					'label' => Get::SVG( 'wp-templates' ) . ' ' . __( 'Templates', 'theme-core-textdomain' ),
+					'label' => Get::SVG( 'wp-templates' ) . ' ' . __( 'Templates', 'webmandesign-theme-textdomain' ),
 					'url'   => admin_url( 'site-editor.php?postType=wp_template' ),
 				),
 
 				'patterns' => array(
-					'label' => Get::SVG( 'wp-patterns' ) . ' ' . __( 'Patterns', 'theme-core-textdomain' ),
+					'label' => Get::SVG( 'wp-patterns' ) . ' ' . __( 'Patterns', 'webmandesign-theme-textdomain' ),
 					'url'   => admin_url( 'site-editor.php?postType=wp_block' ),
 				),
 			);

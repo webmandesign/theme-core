@@ -122,9 +122,26 @@ class Colors implements Component_Interface {
 			 *
 			 * @since 1.0.0
 			 *
-			 * @param array $palette
+			 * @param array $palette {
+			 *     @type array $custom {
+			 *         Array of palette color slug and value pairings. From user customized values.
+			 *
+			 *         @type string $slug Value of the color (by slug).
+			 *     }
+			 *     @type array $theme {
+			 *         Array of palette color slug and value pairings. From theme palette.
+			 *
+			 *         @type string $slug Value of the color (by slug).
+			 *     }
+			 *     @type array $default {
+			 *         Array of palette color slug and value pairings. WordPress default palette.
+			 *
+			 *         @type string $slug Value of the color (by slug).
+			 *     }
+			 *     @type array $data Array of theme JSON source data used to produce arrays above.
+			 * }
 			 */
-			return (array) apply_filters( 'webmandesign/theme/colors/palette', $palette );
+			return (array) apply_filters( 'webmandesign/theme/hook/colors/palette', $palette );
 
 	} // /get_palette
 
@@ -147,9 +164,9 @@ class Colors implements Component_Interface {
 			 *
 			 * @since 1.0.0
 			 *
-			 * @param array $slugs
+			 * @param array $slugs List of accent color slugs.
 			 */
-			return (array) apply_filters( 'webmandesign/theme/colors/accents', array() );
+			return (array) apply_filters( 'webmandesign/theme/hook/colors/accents', array() );
 
 	} // /get_slugs_accent
 

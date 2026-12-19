@@ -99,7 +99,7 @@ class Styles implements Component_Interface {
 			 * @param string $css   CSS code.
 			 * @param string $scope CSS code scope for optional filtering.
 			 */
-			return (string) apply_filters( 'webmandesign/theme/customize/css', $css, $scope );
+			return (string) apply_filters( 'webmandesign/theme/hook/customize/css', $css, $scope );
 
 	} // /get_css
 

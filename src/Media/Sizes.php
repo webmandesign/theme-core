@@ -91,16 +91,28 @@ class Sizes implements Component_Interface {
 			/**
 			 * Filters image sizes setup array.
 			 *
-			 * Array key stands for image registration ID.
-			 * Array values consist of single image size setup array.
-			 *
 			 * @since 1.0.0
 			 *
 			 * @example
+			 *     array(
+			 *         'size-name' => array(
+			 *             'name'        => __( 'Image size name' ),
+			 *             'description' => __( 'Used in posts list.' ),
+			 *             'width'       => 640,
+			 *             'height'      => 0,
+			 *             'crop'        => false,
+			 *         ),
+			 *     )
 			 *
-			 * @param array $image_sizes
+			 * @param array $image_sizes {
+			 *     Array of image registration key and image size setup args pairings.
+			 *     For image size setup args see `add_image_size()`.
+			 *
+			 *     @type string $name        Additional image size name used in image info table.
+			 *     @type string $description Additional image size description used in image info table.
+			 * }
 			 */
-			$image_sizes = (array) apply_filters( 'webmandesign/theme/media/sizes', array() );
+			$image_sizes = (array) apply_filters( 'webmandesign/theme/hook/media/sizes', array() );
 
 
 		// Processing

@@ -29,7 +29,7 @@ class Script {
 	 *
 	 * @since 1.0.0
 	 *
-	 * @param array $args
+	 * @param array $args Array documented at `WebManDesign\Theme\Assets\Factory\Args::set()` method DocBlock.
 	 *
 	 * @return void
 	 */
@@ -53,7 +53,7 @@ class Script {
 
 				// Register the script if it's not registered yet.
 				if ( ! in_array( $args['handle'], self::$handles, strict: true ) ) {
-					self::register( $args );
+					self::register( $args ); // Meta already set during registration.
 				}
 
 				wp_enqueue_script( $args['handle'] );
@@ -67,7 +67,66 @@ class Script {
 					$args['ver'],
 					$args['in_footer']
 				);
+
+				self::set_meta( $args );
 			}
+
+	} // /enqueue
+
+	/**
+	 * Registers the asset.
+	 *
+	 * @since 1.0.0
+	 *
+	 * @param array $args Array documented at `WebManDesign\Theme\Assets\Factory\Args::set()` method DocBlock.
+	 *
+	 * @return void
+	 */
+	public static function register( array $args = array() ) {
+
+		// Requirements check
+
+			if (
+				empty( $args['handle'] )
+				|| wp_script_is( $args['handle'], 'registered' )
+			) {
+				return;
+			}
+
+
+		// Variables
+
+			self::$handles[] = $args['handle'];
+
+			$args = Args::set( $args );
+
+
+		// Processing
+
+			wp_register_script(
+				$args['handle'],
+				$args['src'],
+				$args['deps'],
+				$args['ver'],
+				$args['in_footer']
+			);
+
+			self::set_meta( $args );
+
+	} // /register
+
+	/**
+	 * Sets asset meta.
+	 *
+	 * @since 1.0.0
+	 *
+	 * @param array $args Array documented at `WebManDesign\Theme\Assets\Factory\Args::set()` method DocBlock.
+	 *
+	 * @return void
+	 */
+	public static function set_meta( array $args = array() ) {
+
+		// Processing
 
 			foreach ( (array) $args['add_data'] as $key => $value ) {
 				wp_script_add_data( $args['handle'], $key, $value );
@@ -106,46 +165,6 @@ class Script {
 				);
 			}
 
-	} // /enqueue
-
-	/**
-	 * Registers the asset.
-	 *
-	 * @since 1.0.0
-	 *
-	 * @param array $args
-	 *
-	 * @return void
-	 */
-	public static function register( array $args = array() ) {
-
-		// Requirements check
-
-			if (
-				empty( $args['handle'] )
-				|| wp_script_is( $args['handle'], 'registered' )
-			) {
-				return;
-			}
-
-
-		// Variables
-
-			self::$handles[] = $args['handle'];
-
-			$args = Args::set( $args );
-
-
-		// Processing
-
-			wp_register_script(
-				$args['handle'],
-				$args['src'],
-				$args['deps'],
-				$args['ver'],
-				$args['in_footer']
-			);
-
-	} // /register
+	} // /set_meta
 
 }

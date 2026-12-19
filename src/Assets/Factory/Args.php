@@ -28,7 +28,26 @@ class Args {
 	 *
 	 * @since 1.0.0
 	 *
-	 * @param array $args
+	 * @param array $args {
+	 *     All keys except `src` or `path` are optional and will be set automatically.
+	 *
+	 *     @type string           $path      Preferably set this instead of the `src`. Can be simply set
+	 *                                       to file name - the full `path`, `src`, `handle`, `version`
+	 *                                       are generated automatically then.
+	 *     @type string           $handle    See `wp_enqueue_style()` or `wp_enqueue_script()`.
+	 *     @type string           $src       See `wp_enqueue_style()` or `wp_enqueue_script()`.
+	 *     @type string[]         $deps      See `wp_enqueue_style()` or `wp_enqueue_script()`.
+	 *     @type null|bool|string $ver       See `wp_enqueue_style()` or `wp_enqueue_script()`.
+	 *     @type string           $media     See `wp_enqueue_style()`.
+	 *     @type bool|array       $in_footer See `wp_enqueue_script()`.
+	 *     @type array            $add_data  Key and value pairings.
+	 *                                       See `wp_style_add_data()` or `wp_script_add_data()`.
+	 *     @type string|array     $inline    String or list of strings.
+	 *                                       See `wp_add_inline_style()` or `wp_add_inline_script()`.
+	 *     @type array            $localize  Array of object name and data pairings.
+	 *                                       See `wp_localize_script()`.
+	 *     @type bool             $register  Whether the asset should also be registered. Default: true.
+	 * }
 	 *
 	 * @return array
 	 */
@@ -46,10 +65,10 @@ class Args {
 				'ver'    => 'v' . Support::get( 'version' ),
 
 				// Stylesheet related.
-				'media' => 'screen',
+				'media' => 'all',
 
 				// Script related.
-				'in_footer' => true,
+				'in_footer' => array( 'in_footer' => true ),
 
 				// Others.
 				'add_data' => array(), // wp_style_add_data() or wp_script_add_data()
@@ -60,6 +79,39 @@ class Args {
 				'register' => true, // Whether the asset should be also registered.
 			) );
 
+
+		// Processing
+
+			$args = self::set_src( $args );
+			$args = self::set_handle( $args );
+
+
+		// Output
+
+			/**
+			 * Filters arguments for the theme asset registration.
+			 *
+			 * The arguments array comes from both wp_register_style()
+			 * and wp_register_script() functions.
+			 *
+			 * @since 1.0.0
+			 *
+			 * @param array $args Array is described in the method DocBlock.
+			 */
+			return (array) apply_filters( 'webmandesign/theme/hook/assets/args', $args );
+
+	} // /set
+
+	/**
+	 * Sets `src` and related attributes from `path`.
+	 *
+	 * @since 1.0.0
+	 *
+	 * @param array $args Array is described in `self::set()` method DocBlock.
+	 *
+	 * @return array
+	 */
+	public static function set_src( array $args ): array {
 
 		// Processing
 
@@ -98,6 +150,26 @@ class Args {
 				}
 			}
 
+
+		// Output
+
+			return $args;
+
+	} // /set_src
+
+	/**
+	 * Sets `handle` automatically.
+	 *
+	 * @since 1.0.0
+	 *
+	 * @param array $args Array is described in `self::set()` method DocBlock.
+	 *
+	 * @return array
+	 */
+	public static function set_handle( array $args ): array {
+
+		// Processing
+
 			// Automatic handle from file name.
 			if (
 				empty( $args['handle'] )
@@ -118,19 +190,9 @@ class Args {
 
 		// Output
 
-			/**
-			 * Filters arguments for the theme asset registration.
-			 *
-			 * The arguments array comes from both wp_register_style()
-			 * and wp_register_script() functions.
-			 *
-			 * @since 1.0.0
-			 *
-			 * @param array $args
-			 */
-			return (array) apply_filters( 'webmandesign/theme/assets/args', $args );
+			return $args;
 
-	} // /set
+	} // /set_handle
 
 	/**
 	 * Returns prefixed asset handle.

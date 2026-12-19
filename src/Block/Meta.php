@@ -22,7 +22,7 @@ class Meta {
 	 * @since 1.0.0
 	 * @var array
 	 */
-	private static array $viewports = array(
+	private const VIEWPORTS = array(
 
 		'desktop' => array(
 			'tablet' => false,
@@ -51,7 +51,7 @@ class Meta {
 	 * @since 1.0.0
 	 * @var array
 	 */
-	private static array $excluded_categories = array(
+	private const EXCLUDED_CATEGORIES = array(
 
 		// WordPress core categories, where there is really
 		// no need to use "Category Name" as pattern meta name.
@@ -73,13 +73,26 @@ class Meta {
 	/**
 	 * Returns block metadata string.
 	 *
-	 * WordPress produces automatic metadata for patterns since version 6.6.
+	 * WordPress produces automatic metadata for Pattern block since version 6.6.
 	 * However, those use pattern "Title" attribute, but it's better to simplify
-	 * to a category label. It's makes orientation in page structure easier.
+	 * to a category label. It makes orientation in page structure easier, faster
+	 * (by reading simple, short category names instead of full pattern titles).
 	 *
 	 * @since 1.0.0
 	 *
-	 * @param string|array $args Either name, or array of arguments.
+	 * @param string|array $args {
+	 *     Either name, or array of arguments.
+	 *
+	 *     @type string $name     Block "name" metadata.
+	 *     @type string $category Category to use as a "name" if the "name" is not set.
+	 *     @type string $viewport Simple viewport setup. See `self::VIEWPORTS` for actual values.
+	 *                            Will be translated to proper block viewport metadata setup.
+	 *     @type string $vw       Alias for `viewport`.
+	 *     @type string $file     Optionally, pattern `__FILE__` can be set here and the category
+	 *                            will be obtained from the file path. Useful only ifn no "name"
+	 *                            or "category" is set.
+	 *     @type bool   $comma    Whether to output comma after the outputted/returned metadata string.
+	 * }
 	 *
 	 * @return string
 	 */
@@ -98,7 +111,7 @@ class Meta {
 				'name'     => '',
 				'category' => '',
 				'viewport' => '',
-				'vw'       => '', // Alias for `viewports`.
+				'vw'       => '',
 				'file'     => '',
 				'comma'    => true,
 			) );
@@ -129,10 +142,10 @@ class Meta {
 
 				// Make sure to include prefixed category names in excluded list.
 				$excluded_categories = array_merge(
-					self::$excluded_categories,
+					self::EXCLUDED_CATEGORIES,
 					array_map(
 						fn( string $cat ): string => Category::get_name( $cat ),
-						self::$excluded_categories
+						self::EXCLUDED_CATEGORIES
 					)
 				);
 
@@ -155,8 +168,8 @@ class Meta {
 			}
 
 			// Viewport.
-			if ( isset( self::$viewports[ $args['viewport'] ] ) ) {
-				$metadata['blockVisibility']['viewport'] = self::$viewports[ $args['viewport'] ];
+			if ( isset( self::VIEWPORTS[ $args['viewport'] ] ) ) {
+				$metadata['blockVisibility']['viewport'] = self::VIEWPORTS[ $args['viewport'] ];
 			}
 
 			// Remove empty metadata.
@@ -183,7 +196,7 @@ class Meta {
 	 *
 	 * @since 1.0.0
 	 *
-	 * @param string|array $args
+	 * @param string|array $args See `self::get()` for description.
 	 *
 	 * @return void
 	 */

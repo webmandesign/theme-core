@@ -162,7 +162,7 @@ class Support {
 					'js'        => 'assets/js/dist/',
 
 					'core'     => 'vendor/webmandesign/theme-core/',
-					'core_svg' => 'vendor/webmandesign/theme-core/.svg/',
+					'core_svg' => 'vendor/webmandesign/theme-core/src/.svg/',
 				),
 
 				/*

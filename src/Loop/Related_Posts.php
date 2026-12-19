@@ -47,7 +47,8 @@ class Related_Posts implements Component_Interface {
 	 *
 	 * @since 1.0.0
 	 *
-	 * @param array         $context
+	 * @param array         $context      Context provided by the block.
+	 *                                    See `render_block_context` hook for array structure.
 	 * @param array         $parsed_block Block being rendered, filtered by `render_block_data`.
 	 * @param null|WP_Block $parent_block If this is a nested block, a reference to the parent block.
 	 *
@@ -75,10 +76,10 @@ class Related_Posts implements Component_Interface {
 				 *
 				 * @since 1.0.0
 				 *
-				 * @param array $args
+				 * @param array $args Array of WP_Query arguments passed to Post Template block as context.
 				 */
 				$args = (array) apply_filters(
-					'webmandesign/theme/related_posts/args',
+					'webmandesign/theme/hook/related_posts/args',
 					array(
 
 						// Getting post type from singular page, not the Query block.

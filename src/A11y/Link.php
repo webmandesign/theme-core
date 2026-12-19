@@ -61,7 +61,13 @@ class Link implements Component_Interface {
 	 *
 	 * @since 1.0.0
 	 *
-	 * @param array $args
+	 * @param array $args {
+	 *     @type string $id      Link href, HTML ID to link to. Will be prefixed with `#`.
+	 *     @type string $label   Link label/name/text.
+	 *     @type string $class   Optional. Link CSS class.
+	 *     @type string $html    Optional. `%s` in the string will be replaced by the link HTML.
+	 *     @type string $id_attr Optional. Link HTML ID attribute.
+	 * }
 	 *
 	 * @return string
 	 */
@@ -78,9 +84,9 @@ class Link implements Component_Interface {
 			 * @since 1.0.0
 			 *
 			 * @param bool|string $pre  Default: false. If not false, method returns this value.
-			 * @param array       $args
+			 * @param array       $args Array of skip link args, described above in the method DocBlock.
 			 */
-			$pre = apply_filters( 'pre/webmandesign/theme/a11y/link/get_skip', false, $args );
+			$pre = apply_filters( 'pre/webmandesign/theme/hook/a11y/link/get_skip', false, $args );
 
 			if ( false !== $pre ) {
 				return (string) $pre;
@@ -93,7 +99,7 @@ class Link implements Component_Interface {
 				fn( $value ) => (string) $value,
 				wp_parse_args( $args, array(
 					'id'      => 'content',
-					'text'    => '',
+					'label'   => '',
 					'class'   => '',
 					'html'    => '%s',
 					'id_attr' => '',
@@ -103,8 +109,8 @@ class Link implements Component_Interface {
 
 		// Processing
 
-			if ( empty( $args['text'] ) ) {
-				$args['text'] = __( 'Skip to main content', 'theme-core-textdomain' );
+			if ( empty( $args['label'] ) ) {
+				$args['label'] = __( 'Skip to main content', 'webmandesign-theme-textdomain' );
 			}
 
 			if ( ! empty( $args['id_attr'] ) ) {
@@ -121,7 +127,7 @@ class Link implements Component_Interface {
 				. ' class="' . esc_attr( trim( 'skip-link screen-reader-text ' . $args['class'] ) ) . '"'
 				. $args['id_attr']
 				. '>'
-				. esc_html( $args['text'] )
+				. esc_html( $args['label'] )
 				. '</a>'
 			);
 
@@ -132,7 +138,7 @@ class Link implements Component_Interface {
 	 *
 	 * @since 1.0.0
 	 *
-	 * @param array $args
+	 * @param array $args Array of skip link args, described in `self::get_skip()` DocBlock.
 	 *
 	 * @return void
 	 */

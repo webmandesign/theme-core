@@ -35,7 +35,7 @@ class Theme extends Abstract_Theme {
 
 	public static function load() {
 		$components = array_map( 'basename', array_filter(
-			glob( get_template_directory() . '/includes/theme/*' ),
+			glob( get_template_directory() . '/includes/*' ),
 			'is_dir'
 		) );
 

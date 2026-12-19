@@ -131,7 +131,7 @@ class Manager implements Component_Interface {
 					 *
 					 * @param array $pattern_categories
 					 */
-					(array) apply_filters( 'webmandesign/theme/pattern/remove/categories', array() )
+					(array) apply_filters( 'webmandesign/theme/hook/pattern/remove/categories', array() )
 				) ),
 				self::$keep_categories
 			);
@@ -188,7 +188,7 @@ class Manager implements Component_Interface {
 				 *
 				 * @param array $pattern_slugs
 				 */
-				(array) apply_filters( 'webmandesign/theme/pattern/remove/slugs', array() )
+				(array) apply_filters( 'webmandesign/theme/hook/pattern/remove/slugs', array() )
 			);
 
 

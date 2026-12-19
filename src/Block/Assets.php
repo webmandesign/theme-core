@@ -11,7 +11,7 @@ namespace WebManDesign\Theme\Block;
 
 use WebManDesign\Theme\{
 	Component_Interface,
-	Assets\Factory\Args,
+	Assets\Factory,
 	Support,
 };
 
@@ -91,14 +91,26 @@ class Assets implements Component_Interface {
 				foreach ( $files as $file ) {
 
 					$block = "{$namespace}/" . basename( $file, '.css' );
+					$args  = Factory\Args::set( array(
+						'handle' => str_replace( '/', '--', "block--{$block}" ),
+						'path'   => "{$folder}{$block}.css",
+					) );
 
-					// This also takes care of `wp_register_style()`.
+					/*
+					 * Although `wp_enqueue_block_style()` calls `wp_register_style()`,
+					 * it does so only when the block is being used on the page.
+					 *
+					 * When we register all block stylesheets at once, ahead, we allow
+					 * their enqueuing elsewhere.
+					 * @see Menu\Block::render__page_list()
+					 */
+					if ( ! wp_style_is( $args['handle'], 'registered' ) ) {
+						Factory::style_register( $args );
+					}
+
 					wp_enqueue_block_style(
 						$block,
-						Args::set( array(
-							'handle' => str_replace( '/', '--', "block--{$block}" ),
-							'path'   => "{$folder}{$block}.css",
-						) )
+						array( 'handle' => $args['handle'] )
 					);
 				}
 			}

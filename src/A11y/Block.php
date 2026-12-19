@@ -112,7 +112,7 @@ class Block implements Component_Interface {
 				$html->next_tag( array( 'class_name' => 'wp-block-cover__image-background' ) );
 
 				if ( empty( $html->get_attribute( 'aria-label' ) ) ) {
-					$html->set_attribute( 'aria-label', esc_attr_x( 'Background image', 'Aria label for Cover block background image with empty alternative text.', 'theme-core-textdomain' ) );
+					$html->set_attribute( 'aria-label', esc_attr_x( 'Background image', 'Aria label for Cover block background image with empty alternative text.', 'webmandesign-theme-textdomain' ) );
 
 					$block_content = $html->get_updated_html();
 				}
@@ -153,7 +153,7 @@ class Block implements Component_Interface {
 					'aria-label',
 					sprintf(
 						/* translators: %s: Name of current post */
-						__( 'Continue reading "%s"', 'theme-core-textdomain' ),
+						__( 'Continue reading "%s"', 'webmandesign-theme-textdomain' ),
 						the_title_attribute( array( 'echo' => false ) )
 					)
 				);

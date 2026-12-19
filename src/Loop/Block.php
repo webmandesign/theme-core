@@ -70,12 +70,16 @@ class Block implements Component_Interface {
 				 *
 				 * @since 1.0.0
 				 *
-				 * @param array    $args
-				 * @param array    $block
-				 * @param WP_Block $instance
+				 * @param array    $args {
+				 *     @type string $url       Link URL, href attribute value.
+				 *     @type string $label     Link label, text.
+				 *     @type string $condition Conditional check whether to output the link.
+				 * }
+				 * @param array    $block    The block being rendered.
+				 * @param WP_Block $instance The block instance.
 				 */
 				$args = (array) apply_filters(
-					'webmandesign/theme/block/cover/link/args',
+					'webmandesign/theme/hook/block/cover/link/args',
 					array(
 						'url'       => get_permalink( get_the_ID() ),
 						'label'     => get_the_title( get_the_ID() ),

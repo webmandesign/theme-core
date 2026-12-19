@@ -76,10 +76,12 @@ class CSS_Selector {
 			 *
 			 * @since 1.0.0
 			 *
-			 * @param array $selectors
+			 * @param array $selectors {
+			 *     @type array $scope List of scoped CSS selectors.
+			 * }
 			 */
 			$selectors = (array) apply_filters(
-				'webmandesign/theme/css_selector/' . str_replace( '-', '_', sanitize_key( $scope ) ),
+				'webmandesign/theme/hook/css_selector/' . str_replace( '-', '_', sanitize_key( $scope ) ),
 				$selectors
 			);
 

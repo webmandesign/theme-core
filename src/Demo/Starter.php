@@ -73,8 +73,9 @@ class Starter implements Component_Interface {
 			 * @since 1.0.0
 			 *
 			 * @param array $content WordPress starter content setup array.
+			 *                       See `add_theme_support( 'starter-content' )`.
 			 */
-			$content = array_filter( (array) apply_filters( 'webmandesign/theme/demo/starter', array() ) );
+			$content = array_filter( (array) apply_filters( 'webmandesign/theme/hook/demo/starter', array() ) );
 
 
 		// Processing

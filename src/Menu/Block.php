@@ -12,6 +12,7 @@ namespace WebManDesign\Theme\Menu;
 use WP_HTML_Tag_Processor;
 use WebManDesign\Theme\{
 	Component_Interface,
+	Assets\Factory\Args,
 	Support,
 };
 
@@ -81,9 +82,12 @@ class Block implements Component_Interface {
 					$block_content
 				);
 
-				$prefix = Support::get( 'theme-slug' );
-				wp_enqueue_style( $prefix . '-block-navigation-link' );
-				wp_enqueue_style( $prefix . '-block-navigation-submenu' );
+				/*
+				 * For stylesheet handle names:
+				 * @see Block\Assets::styles()
+				 */
+				wp_enqueue_style( Args::get_handle( str_replace( '/', '--', 'block--core/navigation-link' ) ) );
+				wp_enqueue_style( Args::get_handle( str_replace( '/', '--', 'block--core/navigation-submenu' ) ) );
 			}
 
 

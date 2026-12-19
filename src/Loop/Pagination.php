@@ -60,7 +60,7 @@ class Pagination implements Component_Interface {
 	 * @since 1.0.0
 	 *
 	 * @param string $html
-	 * @param array  $args
+	 * @param array  $args See `paginate_links_output` hook for array structure.
 	 *
 	 * @return string
 	 */
@@ -241,7 +241,7 @@ class Pagination implements Component_Interface {
 						$match[0],
 						// The HTML here is correct:
 						'><span class="screen-reader-text">'
-						. esc_html_x( 'Page:', 'Pagination page number screen reader label.', 'theme-core-textdomain' )
+						. esc_html_x( 'Page:', 'Pagination page number screen reader label.', 'webmandesign-theme-textdomain' )
 						. ' </span' . $match[0],
 						$content
 					);
@@ -255,7 +255,7 @@ class Pagination implements Component_Interface {
 					'aria-label',
 					sprintf(
 						/* translators: 1: current page number, 2: total page count. */
-						esc_attr__( 'Page %1$d of %2$d', 'theme-core-textdomain' ),
+						esc_attr__( 'Page %1$d of %2$d', 'webmandesign-theme-textdomain' ),
 						$current,
 						$total
 					)
@@ -264,7 +264,7 @@ class Pagination implements Component_Interface {
 					'data-page',
 					sprintf(
 						/* translators: 1: current page number, 2: total page count. */
-						esc_attr__( 'Page %1$d of %2$d', 'theme-core-textdomain' ),
+						esc_attr__( 'Page %1$d of %2$d', 'webmandesign-theme-textdomain' ),
 						$current,
 						$total
 					)

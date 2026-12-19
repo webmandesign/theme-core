@@ -72,7 +72,7 @@ class Site_Title implements Component_Interface {
 			register_block_bindings_source(
 				self::get_source_name(),
 				array(
-					'label'              => _x( 'Site Title', 'Block binding source label.', 'theme-core-textdomain' ),
+					'label'              => _x( 'Site Title', 'Block binding source label.', 'webmandesign-theme-textdomain' ),
 					'get_value_callback' => fn() => esc_html( get_bloginfo( 'name' ) ),
 				)
 			);

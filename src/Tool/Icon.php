@@ -108,11 +108,12 @@ class Icon {
 			 *
 			 * @since 1.0.0
 			 *
-			 * @param array $replace Text string (key, can contain multiple string values separated with `|`)
-			 *                       and SVG arrow (value) pairs used in string replace. Actual SVG code can
-			 *                       be replaced with `{i:icon-name}` to display `wp_get_icon()` icon.
+			 * @param array $replace Array of string to replace and replacement string pairings.
+			 *                       String to replace (key) can contain multiple values separated with `|`.
+			 *                       Replacement string can contain actual SVG code or `{i:icon-name}` to
+			 *                       display a `wp_get_icon()` icon.
 			 */
-			return (array) apply_filters( 'webmandesign/theme/icon/replaces', array(
+			return (array) apply_filters( 'webmandesign/theme/hook/icon/replaces', array(
 
 				// '←|&larr;' => '{i:arrow-left}',
 				'←|&larr;' => 'phosphor-arrow-left',

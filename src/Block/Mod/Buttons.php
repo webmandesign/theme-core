@@ -34,7 +34,7 @@ class Buttons implements Component_Interface {
 
 			// Filters
 
-				add_filter( 'webmandesign/theme/assets/args', __CLASS__ . '::script_args' );
+				add_filter( 'webmandesign/theme/hook/assets/args', __CLASS__ . '::script_args' );
 
 				add_filter( 'block_type_metadata_settings', __CLASS__ . '::block_settings', 10, 2 );
 

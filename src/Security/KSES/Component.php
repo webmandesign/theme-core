@@ -44,8 +44,8 @@ class Component implements Component_Interface {
 	 *
 	 * @since 1.0.0
 	 *
-	 * @param array  $data
-	 * @param string $context
+	 * @param array  $tags    Allowed HTML tags.
+	 * @param string $context Context name.
 	 *
 	 * @return array
 	 */

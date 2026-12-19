@@ -54,7 +54,7 @@ class Style implements Component_Interface {
 	 *
 	 * @since 1.0.0
 	 *
-	 * @param string|array $stylesheets
+	 * @param string|array $stylesheets List of stylesheet files.
 	 *
 	 * @return void
 	 */

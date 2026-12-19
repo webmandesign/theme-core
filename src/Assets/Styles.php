@@ -40,7 +40,7 @@ class Styles implements Component_Interface {
 
 			// Filters
 
-				add_filter( 'webmandesign/theme/esc_css', 'wp_strip_all_tags' );
+				add_filter( 'webmandesign/theme/hook/esc_css', 'wp_strip_all_tags' );
 
 	} // /init
 

@@ -105,72 +105,73 @@ class Category implements Component_Interface {
 			 *
 			 * @since 1.0.0
 			 *
-			 * @param array $categories
+			 * @param array $categories List of pattern category argument arrays.
+			 *                          See `register_block_pattern_category()` for the arguments array structure.
 			 */
 			return (array) apply_filters(
-				'webmandesign/theme/pattern/categories',
+				'webmandesign/theme/hook/pattern/categories',
 				array(
 
 					array(
 						'name'        => 'components',
-						'label'       => _x( 'Components', 'Block pattern category label.', 'theme-core-textdomain' ),
-						'description' => _x( 'Design components.', 'Block pattern category description.', 'theme-core-textdomain' ),
+						'label'       => _x( 'Components', 'Block pattern category label.', 'webmandesign-theme-textdomain' ),
+						'description' => _x( 'Design components.', 'Block pattern category description.', 'webmandesign-theme-textdomain' ),
 					),
 
 					array(
 						'name'        => 'events',
-						'label'       => _x( 'Events', 'Block pattern category label.', 'theme-core-textdomain' ),
-						'description' => _x( 'Events and schedule related patterns.', 'Block pattern category description.', 'theme-core-textdomain' ),
+						'label'       => _x( 'Events', 'Block pattern category label.', 'webmandesign-theme-textdomain' ),
+						'description' => _x( 'Events and schedule related patterns.', 'Block pattern category description.', 'webmandesign-theme-textdomain' ),
 					),
 
 					array(
 						'name'        => 'faq',
-						'label'       => _x( 'Questions & Answers', 'Block pattern category label.', 'theme-core-textdomain' ),
-						'description' => _x( 'Sections displaying questions and answers lists, or dictionaries.', 'Block pattern category description.', 'theme-core-textdomain' ),
+						'label'       => _x( 'Questions & Answers', 'Block pattern category label.', 'webmandesign-theme-textdomain' ),
+						'description' => _x( 'Sections displaying questions and answers lists, or dictionaries.', 'Block pattern category description.', 'webmandesign-theme-textdomain' ),
 					),
 
 					array(
 						'name'        => 'intro',
-						'label'       => _x( 'Intro', 'Block pattern category label.', 'theme-core-textdomain' ),
-						'description' => _x( 'Page title sections.', 'Block pattern category description.', 'theme-core-textdomain' ),
+						'label'       => _x( 'Intro', 'Block pattern category label.', 'webmandesign-theme-textdomain' ),
+						'description' => _x( 'Page title sections.', 'Block pattern category description.', 'webmandesign-theme-textdomain' ),
 					),
 
 					array(
 						'name'        => 'numbers',
-						'label'       => _x( 'Numbers', 'Block pattern category label.', 'theme-core-textdomain' ),
-						'description' => _x( 'Patterns displaying various numbers.', 'Block pattern category description.', 'theme-core-textdomain' ),
+						'label'       => _x( 'Numbers', 'Block pattern category label.', 'webmandesign-theme-textdomain' ),
+						'description' => _x( 'Patterns displaying various numbers.', 'Block pattern category description.', 'webmandesign-theme-textdomain' ),
 					),
 
 					array(
 						'name'        => 'page',
-						'label'       => _x( 'Pages', 'Block pattern category label.', 'theme-core-textdomain' ),
-						'description' => _x( 'Full page layouts.', 'Block pattern category description.', 'theme-core-textdomain' ),
+						'label'       => _x( 'Pages', 'Block pattern category label.', 'webmandesign-theme-textdomain' ),
+						'description' => _x( 'Full page layouts.', 'Block pattern category description.', 'webmandesign-theme-textdomain' ),
 					),
 
 					array(
 						'name'        => 'pricing',
-						'label'       => _x( 'Pricing', 'Block pattern category label.', 'theme-core-textdomain' ),
-						'description' => _x( 'Sections of product or service pricing.', 'Block pattern category description.', 'theme-core-textdomain' ),
+						'label'       => _x( 'Pricing', 'Block pattern category label.', 'webmandesign-theme-textdomain' ),
+						'description' => _x( 'Sections of product or service pricing.', 'Block pattern category description.', 'webmandesign-theme-textdomain' ),
 					),
 
 					array(
 						'name'        => 'template',
-						'label'       => _x( 'Templates', 'Block pattern category label.', 'theme-core-textdomain' ),
-						'description' => _x( 'Starter template patterns.', 'Block pattern category description.', 'theme-core-textdomain' ),
+						'label'       => _x( 'Templates', 'Block pattern category label.', 'webmandesign-theme-textdomain' ),
+						'description' => _x( 'Starter template patterns.', 'Block pattern category description.', 'webmandesign-theme-textdomain' ),
 					),
 
 					// Site Editor related patterns only.
 					array(
 						'name'        => 'site',
-						'label'       => _x( 'Site builder', 'Block pattern category label.', 'theme-core-textdomain' ),
-						'description' => _x( 'Patterns building a site structure.', 'Block pattern category description.', 'theme-core-textdomain' ),
+						'label'       => _x( 'Site builder', 'Block pattern category label.', 'webmandesign-theme-textdomain' ),
+						'description' => _x( 'Patterns building a site structure.', 'Block pattern category description.', 'webmandesign-theme-textdomain' ),
 					),
 
 					// Fallback category.
 					array(
 						'name'        => self::get_fallback(),
-						'label'       => _x( 'The theme', 'Block pattern category label.', 'theme-core-textdomain' ),
-						'description' => _x( 'Patterns added by the theme.', 'Block pattern category description.', 'theme-core-textdomain' ),
+						'label'       => _x( 'The theme', 'Block pattern category label.', 'webmandesign-theme-textdomain' ),
+						'description' => _x( 'Patterns added by the theme.', 'Block pattern category description.', 'webmandesign-theme-textdomain' ),
 					),
 				)
 			);

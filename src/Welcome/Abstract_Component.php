@@ -40,7 +40,7 @@ abstract class Abstract_Component implements Component_Interface {
 
 			// Filters
 
-				add_action( 'webmandesign/theme/welcome/sections', static::class . '::set_sections', 0 );
+				add_action( 'webmandesign/theme/hook/welcome/sections', static::class . '::set_sections', 0 );
 
 	} // /init
 
@@ -51,11 +51,11 @@ abstract class Abstract_Component implements Component_Interface {
 	 * Setting `false` as navigation label will remove the section from on-page navigation.
 	 *
 	 * @example
-	 *   array(
-	 *     'header' => false,
-	 *     'guide'  => __( 'Quickstart' ),
-	 *     'footer' => false,
-	 *   )
+	 *     array(
+	 *         'header' => false,
+	 *         'guide'  => __( 'Quickstart' ),
+	 *         'footer' => false,
+	 *     )
 	 *
 	 * @since 1.0.0
 	 *

@@ -43,7 +43,7 @@ class Body_Class implements Component_Interface {
 	 *
 	 * @since 1.0.0
 	 *
-	 * @param array $classes
+	 * @param array $classes List of HTML body classes.
 	 *
 	 * @return array
 	 */
@@ -55,7 +55,7 @@ class Body_Class implements Component_Interface {
 			$classes[] = 'no-js';
 
 			// Dark/light theme base color.
-			$classes[] = 'is-' . Value::get( 'color_base', 'is_light', 'light', 'dark' ) . '-base-color';
+			$classes[] = 'is-' . Value::get( 'c/base', 'is_light', 'light', 'dark' ) . '-base-color';
 
 			// Has more than 1 published author?
 			if ( is_multi_author() ) {

@@ -36,10 +36,12 @@ class Logo implements Component_Interface {
 	/**
 	 * Enables logo image alt attribute on homepage.
 	 *
+	 * @link https://developer.wordpress.org/reference/hooks/get_custom_logo_image_attributes/
+	 *
 	 * @since 1.0.0
 	 *
-	 * @param array $custom_logo_attr
-	 * @param int   $custom_logo_id
+	 * @param array $custom_logo_attr Custom logo image attributes.
+	 * @param int   $custom_logo_id   Custom logo attachment ID.
 	 *
 	 * @return array
 	 */

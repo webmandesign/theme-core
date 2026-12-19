@@ -27,7 +27,7 @@ class Sidebar implements Component_Interface {
 	 * @since 1.0.0
 	 * @var string
 	 */
-	public static string $slug = 'custom-with-sidebar';
+	public const SLUG = 'custom-with-sidebar';
 
 	/**
 	 * Soft cache for sidebar status.
@@ -66,7 +66,7 @@ class Sidebar implements Component_Interface {
 	 *
 	 * @since 1.0.0
 	 *
-	 * @param array $post_templates
+	 * @param array $post_templates List of theme templates.
 	 *
 	 * @return array
 	 */
@@ -87,7 +87,7 @@ class Sidebar implements Component_Interface {
 				$slugs      = array(
 					'sidebar',              // Template part slug (`parts/sidebar.html`).
 					'content-with-sidebar', // Template part slug (`parts/content-with-sidebar.html`).
-					self::$slug,            // Template slug (`templates/custom-with-sidebar.html`).
+					self::SLUG,             // Template slug (`templates/custom-with-sidebar.html`).
 				);
 
 				$query = new WP_Query( array(
@@ -120,7 +120,7 @@ class Sidebar implements Component_Interface {
 			// Need a new conditional to process variable set above.
 			if ( ! self::$has_sidebar ) {
 
-				unset( $post_templates[ self::$slug ] );
+				unset( $post_templates[ self::SLUG ] );
 
 				/*
 				 * Unfortunately, we have to do something more...
@@ -131,8 +131,8 @@ class Sidebar implements Component_Interface {
 					fn() => Factory::inline(
 						'css',
 						'editor-ui',
-						'.edit-post-post-template__form option[value="' . esc_attr( self::$slug ) . '"],'
-						. '.block-editor-block-patterns-list__list-item:has(#' . esc_attr( self::$slug ) . ')'
+						'.edit-post-post-template__form option[value="' . esc_attr( self::SLUG ) . '"],'
+						. '.block-editor-block-patterns-list__list-item:has(#' . esc_attr( self::SLUG ) . ')'
 						. '{display: none}'
 					),
 					99

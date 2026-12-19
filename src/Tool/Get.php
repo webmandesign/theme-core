@@ -132,9 +132,9 @@ class Get {
 	 *
 	 * @since 1.0.0
 	 *
-	 * @param array        $input_array
-	 * @param string|array $path
-	 * @param mixed        $default_value
+	 * @param array        $input_array   Associative array to obtain the key (path) from.
+	 * @param string|array $path          String of array keys separated with `.` or array of keys.
+	 * @param mixed        $default_value Returned default, fallback value.
 	 *
 	 * @return mixed
 	 */
@@ -207,7 +207,7 @@ class Get {
 			 * @param string $svg  SVG code.
 			 * @param string $file SVG file requested.
 			 */
-			$output = trim( (string) apply_filters( 'webmandesign/theme/svg', '', $file ) );
+			$output = trim( (string) apply_filters( 'webmandesign/theme/hook/svg', '', $file ) );
 
 
 		// Processing
