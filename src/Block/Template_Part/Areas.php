@@ -60,7 +60,7 @@ class Areas implements Component_Interface {
 			 *
 			 * @param array $areas See `get_allowed_block_template_part_areas()` for array structure.
 			 */
-			$areas = (array) apply_filters( 'webmandesign/theme/hook/template_part/areas', array(
+			$areas = (array) apply_filters( 'webmandesign/theme/hook/template/part/areas', array(
 
 				'comments' => array(
 					'label'       => esc_html_x( 'Comments', 'Template Part area label', 'webmandesign-theme-textdomain' ),

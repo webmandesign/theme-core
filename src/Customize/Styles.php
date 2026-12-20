@@ -86,7 +86,7 @@ class Styles implements Component_Interface {
 			 *
 			 * @param string $css CSS code.
 			 */
-			$css = (string) apply_filters( "webmandesign/theme/customize/css/{$scope}", '' );
+			$css = (string) apply_filters( "webmandesign/theme/css/{$scope}", '' );
 
 
 		// Output
@@ -99,7 +99,7 @@ class Styles implements Component_Interface {
 			 * @param string $css   CSS code.
 			 * @param string $scope CSS code scope for optional filtering.
 			 */
-			return (string) apply_filters( 'webmandesign/theme/hook/customize/css', $css, $scope );
+			return (string) apply_filters( 'webmandesign/theme/hook/css', $css, $scope );
 
 	} // /get_css
 

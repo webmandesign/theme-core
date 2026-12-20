@@ -43,8 +43,8 @@ abstract class Abstract_Gradients extends Abstract_JSON_Settings_Color {
 
 			// Filters
 
-				add_filter( 'webmandesign/theme/hook/gradients/args',     static::class . '::set_args', 0 );
-				add_filter( 'webmandesign/theme/hook/gradients/generate', static::class . '::set_generate',  0 );
+				add_filter( 'webmandesign/theme/hook/gradients/args',     static::class . '::set_args',     0 );
+				add_filter( 'webmandesign/theme/hook/gradients/generate', static::class . '::set_generate', 0 );
 
 	} // /init
 
@@ -225,8 +225,6 @@ abstract class Abstract_Gradients extends Abstract_JSON_Settings_Color {
 	/**
 	 * Returns setup array for generating automatic gradients.
 	 *
-	 * @see `webmandesign/theme/gradients/generate/groups` filter above for available color groups
-	 *
 	 * @since 1.0.0
 	 *
 	 * @return array
@@ -242,6 +240,7 @@ abstract class Abstract_Gradients extends Abstract_JSON_Settings_Color {
 			 *
 			 * @param array $gradient_generate {
 			 *     Array keys can be any of [ALL|SOLID|ACCENT] color group.
+			 *     @see self::get_color_groups() for available color groups.
 			 *
 			 *     @type array $group Array of key and gradient slug pairings.
 			 * }

@@ -56,20 +56,13 @@ class Scripts implements Component_Interface {
 	} // /get_handle_inline
 
 	/**
-	 * Enqueues placeholder for adding inline scripts.
+	 * Enqueues script handle for adding inline scripts.
 	 *
 	 * @since 1.0.0
 	 *
 	 * @return void
 	 */
 	public static function enqueue_inline() {
-
-		// Requirements check
-
-			if ( Factory::is_js_disabled() ) {
-				return;
-			}
-
 
 		// Processing
 

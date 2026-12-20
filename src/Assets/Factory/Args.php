@@ -98,7 +98,7 @@ class Args {
 			 *
 			 * @param array $args Array is described in the method DocBlock.
 			 */
-			return (array) apply_filters( 'webmandesign/theme/hook/assets/args', $args );
+			return (array) apply_filters( 'webmandesign/theme/hook/asset/args', $args );
 
 	} // /set
 

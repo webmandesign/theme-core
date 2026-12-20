@@ -89,33 +89,13 @@ class Page implements Component_Interface {
 			?>
 
 			<div class="wrap welcome__container">
-
 				<?php
-
-				/**
-				 * Fires immediately after "Welcome" page wrapper opening tag.
-				 *
-				 * And before "Welcome" page sections are included.
-				 *
-				 * @since 1.0.0
-				 */
-				do_action( 'webmandesign/theme/hook/welcome/render/top' );
 
 				foreach ( self::get_sections() as $slug => $label ) {
 					get_template_part( 'parts/admin/welcome', $slug );
 				}
 
-				/**
-				 * Fires immediately before "Welcome" page wrapper close tag.
-				 *
-				 * And after "Welcome" page sections are included.
-				 *
-				 * @since 1.0.0
-				 */
-				do_action( 'webmandesign/theme/hook/welcome/render/bottom' );
-
 				?>
-
 			</div>
 
 			<?php

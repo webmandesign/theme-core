@@ -31,7 +31,7 @@ class Icon {
 		// Processing
 
 			// Replace text string for the SVG code or `{i:name}` icon pattern.
-			foreach ( self::get_replaces() as $texts => $icon ) {
+			foreach ( self::get_substitutes() as $texts => $icon ) {
 
 				$texts       = explode( '|', $texts );
 				$can_process = false;
@@ -99,7 +99,7 @@ class Icon {
 	 *
 	 * @return array
 	 */
-	public static function get_replaces(): array {
+	public static function get_substitutes(): array {
 
 		// Output
 
@@ -113,7 +113,7 @@ class Icon {
 			 *                       Replacement string can contain actual SVG code or `{i:icon-name}` to
 			 *                       display a `wp_get_icon()` icon.
 			 */
-			return (array) apply_filters( 'webmandesign/theme/hook/icon/replaces', array(
+			return (array) apply_filters( 'webmandesign/theme/hook/icon/substitutes', array(
 
 				// '←|&larr;' => '{i:arrow-left}',
 				'←|&larr;' => 'phosphor-arrow-left',
@@ -144,6 +144,6 @@ class Icon {
 				'{i:<}|{i:&lt;}|{I:<}|{I:&lt;}' => 'phosphor-caret-left',
 			) );
 
-	} // /get_replaces
+	} // /get_substitutes
 
 }

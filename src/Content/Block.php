@@ -102,7 +102,7 @@ class Block implements Component_Interface {
 			 *
 			 * @param bool|string $pre Default: false. If not false, method returns this value.
 			 */
-			$pre = apply_filters( 'pre/webmandesign/theme/hook/content/get_paged_info', false );
+			$pre = apply_filters( 'pre/webmandesign/theme/hook/html/paged', false );
 
 			if ( false !== $pre ) {
 				return (string) $pre;

@@ -67,7 +67,7 @@ abstract class Abstract_Component implements Component_Interface {
 			 *     }
 			 * }
 			 */
-			$styles = (array) apply_filters( 'webmandesign/theme/hook/block_styles', static::set_styles() );
+			$styles = (array) apply_filters( 'webmandesign/theme/hook/block/styles', static::set_styles() );
 
 
 		// Processing

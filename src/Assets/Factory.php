@@ -42,31 +42,9 @@ class Factory {
 			 * @param string $css     CSS code.
 			 * @param string $context Optional context.
 			 */
-			return (string) apply_filters( 'webmandesign/theme/hook/esc_css', (string) $css, (string) $context );
+			return (string) apply_filters( 'webmandesign/theme/hook/esc/css', (string) $css, (string) $context );
 
 	} // /esc_css
-
-	/**
-	 * Checks whether we should disable JavaScript output.
-	 *
-	 * @since 1.0.0
-	 *
-	 * @return bool
-	 */
-	public static function is_js_disabled(): bool {
-
-		// Output
-
-			/**
-			 * Filters whether to disable outputting JavaScript.
-			 *
-			 * @since 1.0.0
-			 *
-			 * @param bool $disabled By default, returns false.
-			 */
-			return (bool) apply_filters( 'webmandesign/theme/hook/is_js_disabled', false );
-
-	} // /is_js_disabled
 
 	/**
 	 * Strips scripts off certain characters.

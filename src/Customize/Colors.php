@@ -166,7 +166,7 @@ class Colors implements Component_Interface {
 			 *
 			 * @param array $slugs List of accent color slugs.
 			 */
-			return (array) apply_filters( 'webmandesign/theme/hook/colors/accents', array() );
+			return (array) apply_filters( 'webmandesign/theme/hook/colors/accent', array() );
 
 	} // /get_slugs_accent
 

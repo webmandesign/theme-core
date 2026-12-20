@@ -86,7 +86,7 @@ class Link implements Component_Interface {
 			 * @param bool|string $pre  Default: false. If not false, method returns this value.
 			 * @param array       $args Array of skip link args, described above in the method DocBlock.
 			 */
-			$pre = apply_filters( 'pre/webmandesign/theme/hook/a11y/link/get_skip', false, $args );
+			$pre = apply_filters( 'pre/webmandesign/theme/hook/link/skip', false, $args );
 
 			if ( false !== $pre ) {
 				return (string) $pre;
