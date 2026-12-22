@@ -92,7 +92,7 @@ class Get {
 
 		// Processing
 
-			if ( 0 === stripos( $path, 'USER.' ) ) {
+			if ( str_starts_with( $path, 'USER.' ) ) {
 				$output = self::deep(
 					self::$global_json['user'],
 					substr( $path, 5 ),

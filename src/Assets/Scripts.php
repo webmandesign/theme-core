@@ -120,7 +120,7 @@ class Scripts implements Component_Interface {
 
 			wp_add_inline_script(
 				self::get_handle_inline(),
-				'!function(s){"use strict";var e=document.body,l=null!==(s=document.querySelector("#masthead"))&&void 0!==s&&s,o=l?2*l.offsetHeight:250,t=5,a=window.scrollY,c=!1;function i(){var s=Math.max(0,window.scrollY),l=s-a;c=!1,s<t?e.classList.remove("has-scrolled","has-scrolled-up"):(e.classList.toggle("has-scrolled-past-threshold",s>o),Math.abs(l)<t||(e.classList.toggle("has-scrolled",l>0),e.classList.toggle("has-scrolled-up",l<0),a=s))}window.addEventListener("scroll",(function(){c||(c=!0,window.requestAnimationFrame(i))}),{passive:!0}),i()}();'
+				'(function(o){"use strict";var l=document.body,r=(o=document.querySelector("#masthead"))!==null&&o!==void 0?o:!1,i=5,n=window.scrollY,t=!1,c=250;if(r){var e=0;r.querySelectorAll(":scope > *").forEach(function(s){window.getComputedStyle(s).display!=="none"&&(e+=s.offsetHeight)}),40<e&&(c=e)}function d(){var s=Math.max(0,window.scrollY),a=s-n;if(t=!1,s<i){l.classList.remove("has-scrolled","has-scrolled-up");return}l.classList.toggle("has-scrolled-past-threshold",s>c),!(Math.abs(a)<i)&&(l.classList.toggle("has-scrolled",a>0),l.classList.toggle("has-scrolled-up",a<0),n=s)}function f(){t||(t=!0,window.requestAnimationFrame(d))}window.addEventListener("scroll",f,{passive:!0}),d()})();'
 			);
 
 	} // /enqueue_scroll

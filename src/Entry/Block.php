@@ -44,6 +44,8 @@ class Block implements Component_Interface {
 				add_filter( 'pre_render_block', __CLASS__ . '::pre_render__is_hidden_on',       $priority, 2 );
 				add_filter( 'pre_render_block', __CLASS__ . '::pre_render__password_protected', $priority, 2 );
 
+				add_filter( 'render_block_core/comment-template', __CLASS__ . '::no_comments', $priority );
+
 				add_filter( 'render_block_core/post-navigation-link', Icon::class . '::replace', $priority );
 
 	} // /init
@@ -182,8 +184,8 @@ class Block implements Component_Interface {
 			if (
 				'core/template-part' === $block['blockName']
 				&& (
-					0 === stripos( $block['attrs']['slug'], 'entry-meta' )
-					|| 0 === stripos( $block['attrs']['slug'], 'entry-navigation' )
+					str_starts_with( $block['attrs']['slug'], 'entry-meta' )
+					|| str_starts_with( $block['attrs']['slug'], 'entry-navigation' )
 				)
 			) {
 
@@ -198,5 +200,32 @@ class Block implements Component_Interface {
 			return $pre_render;
 
 	} // /pre_render__password_protected
+
+	/**
+	 * Modifies block output: Display "No comments" message if there are no comments for the post.
+	 *
+	 * The message is taken from `theme-slug/site/hidden-no-comments` pattern.
+	 *
+	 * @since 1.0.0
+	 *
+	 * @param string $block_content The rendered content.
+	 *
+	 * @return string
+	 */
+	public static function no_comments( string $block_content ): string {
+
+		// Processing
+
+			if ( empty( $block_content ) ) {
+				$pattern       = Support::get( 'theme-slug' ) . '/site/hidden-no-comments';
+				$block_content = do_blocks( '<!-- wp:pattern {"slug":"' . $pattern . '"} /-->' );
+			}
+
+
+		// Output
+
+			return $block_content;
+
+	} // /no_comments
 
 }

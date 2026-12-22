@@ -183,7 +183,8 @@ class Settings implements Component_Interface {
 					case 'core/template-part':
 						$settings['supports']['spacing']['margin']       =
 						$settings['supports']['position']['sticky']      =
-						$settings['supports']['dimensions']['minHeight'] = true;
+						$settings['supports']['dimensions']['minHeight'] =
+						$settings['supports']['dimensions']['minWidth']  = true;
 						break;
 			}
 

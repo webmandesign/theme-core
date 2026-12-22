@@ -54,7 +54,7 @@ class Text {
 					$texts = $texts[ $category ];
 
 				} elseif (
-					0 === stripos( $category, 'icon' )
+					str_starts_with( $category, 'icon' )
 					&& isset( $texts['icon'] )
 				) {
 
@@ -125,7 +125,7 @@ class Text {
 			) );
 
 			$output = array();
-			$kses   = ( is_string( $args['get'] ) && 0 === stripos( $args['get'], 'form' ) ) ? ( 'form' ) : ( 'inline' );
+			$kses   = ( is_string( $args['get'] ) && str_starts_with( $args['get'], 'form' ) ) ? ( 'form' ) : ( 'inline' );
 			$kses   = Security::KSES( $kses );
 
 
