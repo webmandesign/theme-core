@@ -98,6 +98,8 @@ class Render implements Component_Interface {
 	/**
 	 * Modifies block output: Sets custom block gap CSS variable.
 	 *
+	 * @link https://github.com/WordPress/gutenberg/issues/53155
+	 *
 	 * @since 1.0.0
 	 *
 	 * @param string $block_content The rendered content.
@@ -147,6 +149,8 @@ class Render implements Component_Interface {
 	/**
 	 * Modifies block output: Allows post permalink in Button URL.
 	 *
+	 * Works both in Terms Query and Posts Query.
+	 *
 	 * @since 1.0.0
 	 *
 	 * @param string $block_content The rendered content.
@@ -168,18 +172,43 @@ class Render implements Component_Interface {
 		// Processing
 
 			if ( stripos( $block_content, $keyword ) ) {
+				$html = new WP_HTML_Tag_Processor( $block_content );
+
+				$html->next_tag( 'a' );
 
 				if ( isset( $instance->context['termId'] ) ) {
 					$url = get_term_link( absint( $instance->context['termId'] ) );
 				} else {
 					$url = get_the_permalink( get_the_ID() );
 				}
+				$html->set_attribute( 'href', esc_url( $url ) );
 
-				$block_content = str_replace(
-					$keyword,
-					esc_url( $url ),
-					$block_content
-				);
+				if ( empty( $html->get_attribute( 'aria-label' ) ) ) {
+					if ( isset( $instance->context['termId'] ) ) {
+						$term = get_term( absint( $instance->context['termId'] ) );
+
+						$html->set_attribute(
+							'aria-label',
+							sprintf(
+								/* translators: %s: Name of current taxonomy term */
+								__( 'Open "%s" archive', 'webmandesign-theme-textdomain' ),
+								esc_attr( strip_tags( ( $term->name ?? '' ) ) )
+							)
+						);
+					} else {
+
+						$html->set_attribute(
+							'aria-label',
+							sprintf(
+								/* translators: %s: Name of current post */
+								__( 'Continue reading "%s"', 'webmandesign-theme-textdomain' ),
+								the_title_attribute( array( 'echo' => false ) )
+							)
+						);
+					}
+				}
+
+				$block_content = $html->get_updated_html();
 			}
 
 
@@ -191,6 +220,9 @@ class Render implements Component_Interface {
 
 	/**
 	 * Modifies block output: Allows page parent link as Button URL.
+	 *
+	 * By default the depth level is set to `1`.
+	 * To override it to `3` use `#parentlink3`, for example.
 	 *
 	 * @since 1.0.0
 	 *
@@ -232,6 +264,20 @@ class Render implements Component_Interface {
 				}
 
 				$html->set_attribute( 'href', esc_url( $url ) );
+
+				if ( empty( $html->get_attribute( 'aria-label' ) ) ) {
+					$html->set_attribute(
+						'aria-label',
+						sprintf(
+							/* translators: %s: Parent page name */
+							__( 'Back to "%s"', 'webmandesign-theme-textdomain' ),
+							the_title_attribute( array(
+								'echo' => false,
+								'post' => get_post( $post_id ) // This is already set to $parent_id.
+							) )
+						)
+					);
+				}
 
 				$block_content = $html->get_updated_html();
 			}

@@ -85,9 +85,6 @@ class Args {
 			$args = self::set_src( $args );
 			$args = self::set_handle( $args );
 
-
-		// Output
-
 			/**
 			 * Filters arguments for the theme asset registration.
 			 *
@@ -98,7 +95,16 @@ class Args {
 			 *
 			 * @param array $args Array is described in the method DocBlock.
 			 */
-			return (array) apply_filters( 'webmandesign/theme/hook/asset/args', $args );
+			$args = (array) apply_filters( 'webmandesign/theme/hook/asset/args', $args );
+
+			// Prevent duplication.
+			$args['inline']   = array_unique( (array) $args['inline'] );
+			$args['localize'] = array_unique( (array) $args['localize'] );
+
+
+		// Output
+
+			return $args;
 
 	} // /set
 

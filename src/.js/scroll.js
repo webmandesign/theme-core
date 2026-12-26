@@ -35,6 +35,13 @@
 		// Only account for a header higher than 40 pixels.
 		if ( 40 < headerHeight ) {
 			threshold = headerHeight;
+
+			document.documentElement
+				.style
+					.setProperty(
+						'--theme--js--scroll-threshold',
+						threshold + 'px'
+					);
 		}
 	}
 

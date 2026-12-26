@@ -76,6 +76,13 @@ class Settings implements Component_Interface {
 	 */
 	public static function modify( array $settings, array $metadata ): array {
 
+		// Requirements check
+
+			if ( empty( Support::get( 'assets.js.block-mods' ) ) ) {
+				return $settings;
+			}
+
+
 		// Processing
 
 			switch ( $metadata['name'] ) {

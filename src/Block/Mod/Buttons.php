@@ -65,12 +65,18 @@ class Buttons implements Component_Interface {
 			}
 
 
+		// Variables
+
+			$var = Support::get( 'themeSlug' ) . 'ModsButtonSelectors';
+
+
 		// Processing
 
-			$args['inline'][] = array(
+			// The `$args['inline']` item key is set to prevent duplication.
+			$args['inline'][ $var ] = array(
 				'position' => 'before',
 				'data'     =>
-					'const ' . Support::get( 'themeSlug' ) . 'ModsButtonSelectors = "'
+					'const ' . $var . ' = "'
 					. addslashes( implode( ',', (array) CSS_Selector::get( 'button' ) ) )
 					. '";',
 			);
